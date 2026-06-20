@@ -78,15 +78,26 @@ export default function NodeGraph() {
               transition={{ duration: 0.5, delay: (r + c) * 0.04, ease: [0.22, 1, 0.36, 1] }}
             >
               <div
-                className={`absolute inset-[18%] rounded-[26%] ${
-                  active ? "bg-navy" : "bg-panel"
-                }`}
+                className="absolute inset-[16%] rounded-[28%]"
                 style={{
+                  background: active
+                    ? "linear-gradient(150deg,#33426e 0%,#1a2444 55%,#121a35 100%)"
+                    : "linear-gradient(150deg,#ffffff 0%,#eef1f6 55%,#dde3ec 100%)",
                   boxShadow: active
-                    ? "0 4px 10px rgba(20,30,60,0.22), 0 12px 26px rgba(20,30,60,0.18)"
-                    : "var(--shadow-tile)",
+                    ? "inset 0 1.5px 1px rgba(255,255,255,0.30), inset 0 -3px 5px rgba(0,0,0,0.38), 0 5px 12px rgba(20,30,60,0.30), 0 16px 32px rgba(20,30,60,0.22)"
+                    : "inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(20,30,60,0.09), 0 5px 12px rgba(20,30,60,0.14), 0 16px 32px rgba(20,30,60,0.11)",
                 }}
-              />
+              >
+                {/* glossy specular highlight */}
+                <div
+                  className="absolute inset-0 rounded-[28%]"
+                  style={{
+                    background: active
+                      ? "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.22), transparent 72%)"
+                      : "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.9), transparent 70%)",
+                  }}
+                />
+              </div>
             </motion.div>
           );
         })
