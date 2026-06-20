@@ -21,16 +21,21 @@ export default function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-display text-sm font-semibold tracking-tight text-paper">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
+      {/* floating glossy capsule */}
+      <nav
+        className="mx-auto flex w-full max-w-3xl items-center justify-between gap-6 rounded-full border border-line px-4 py-2 backdrop-blur-xl transition-shadow duration-300 sm:px-5 sm:py-2.5"
+        style={{
+          background: "linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.70))",
+          boxShadow: scrolled
+            ? "inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 8px rgba(20,30,60,0.08), 0 14px 36px rgba(20,30,60,0.16)"
+            : "inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 6px rgba(20,30,60,0.05), 0 8px 24px rgba(20,30,60,0.09)",
+        }}
+      >
+        <a href="#top" className="pl-1 font-display text-sm font-semibold tracking-tight text-paper">
           Ali Javed<span className="text-blue">.</span>
         </a>
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -45,7 +50,8 @@ export default function Nav() {
           href={profile.cv}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line-2 bg-panel px-4 py-1.5 text-xs font-medium text-paper shadow-soft transition-colors hover:border-blue/60 hover:text-blue"
+          className="rounded-full bg-paper px-4 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5"
+          style={{ boxShadow: "0 2px 8px rgba(20,30,60,0.25)" }}
         >
           Résumé
         </a>
