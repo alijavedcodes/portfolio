@@ -5,7 +5,7 @@ import { ArrowUpRight, Github, Linkedin, Mail } from "./icons";
 export default function Contact() {
   const year = 2026;
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-line">
+    <footer id="contact" className="snap-start scroll-mt-24 border-t border-line">
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-[1.35fr_1fr] md:items-center md:gap-16">
           <Reveal>
