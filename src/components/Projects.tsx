@@ -23,7 +23,7 @@ export default function Projects() {
 
 function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-tile">
+    <article className="group gloss-surface relative flex h-full flex-col overflow-hidden rounded-2xl border border-line shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-tile">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
         {p.image ? (
           <Image

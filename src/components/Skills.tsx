@@ -12,7 +12,7 @@ export default function Skills() {
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((s, i) => (
           <Reveal key={s.group} delay={i * 0.06} className="h-full">
-            <div className="h-full rounded-2xl border border-line bg-panel p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-tile">
+            <div className="gloss-surface h-full rounded-2xl border border-line p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-tile">
               <h3 className="font-display text-base font-semibold text-paper">{s.group}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {s.items.map((it) => (

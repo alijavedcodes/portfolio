@@ -17,7 +17,7 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={0.08} className="space-y-5">
-          <div className="rounded-2xl border border-line bg-panel p-6 shadow-soft">
+          <div className="gloss-surface rounded-2xl border border-line p-6 shadow-soft">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">Education</p>
             <h3 className="mt-3 font-display text-lg font-semibold text-paper">
               {about.education.school}
@@ -26,7 +26,7 @@ export default function About() {
             <p className="mt-1 font-mono text-xs text-mist">{about.education.detail}</p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-panel p-6 shadow-soft">
+          <div className="gloss-surface rounded-2xl border border-line p-6 shadow-soft">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
               Beyond code
             </p>

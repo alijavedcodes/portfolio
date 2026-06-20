@@ -28,7 +28,7 @@ export default function Contact() {
                 href={profile.cv}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
+                className="gloss-surface inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
                 style={{
                   boxShadow:
                     "inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(20,30,60,0.06), 0 8px 20px rgba(20,30,60,0.12)",
@@ -41,7 +41,7 @@ export default function Contact() {
 
           {/* quick-facts card balances the section + gives recruiters the essentials */}
           <Reveal delay={0.1}>
-            <div className="rounded-2xl border border-line bg-panel p-6 shadow-soft">
+            <div className="gloss-surface rounded-2xl border border-line p-6 shadow-soft">
               <div className="flex items-center gap-2">
                 <span
                   className="h-2 w-2 rounded-full bg-emerald-400"

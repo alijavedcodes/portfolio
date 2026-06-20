@@ -97,7 +97,7 @@ export default function Hero() {
               href={profile.cv}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
+              className="gloss-surface inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
               style={{
                 boxShadow:
                   "inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(20,30,60,0.06), 0 8px 20px rgba(20,30,60,0.12)",

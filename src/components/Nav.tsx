@@ -10,8 +10,7 @@ const links = [
   { href: "#contact", label: "Contact", id: "contact" },
 ];
 
-const GLOSS =
-  "linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.82) 45%, rgba(255,255,255,0.66) 100%)";
+const GLOSS = "linear-gradient(150deg, #ffffff 0%, #eef1f6 55%, #dde3ec 100%)";
 // glossy rim: bright top highlight + white inner ring + faint hairline + soft drop
 const PILL_SHADOW =
   "inset 0 1.5px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.65), 0 0 0 1px rgba(20,30,60,0.05), 0 2px 6px rgba(20,30,60,0.05), 0 12px 30px rgba(20,30,60,0.12)";
