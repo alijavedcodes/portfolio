@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -17,15 +17,8 @@ export default function Reveal({
   className?: string;
 }) {
   const reduce = useReducedMotion();
-  // "?still" renders everything visible at once (used for static screenshots / print)
-  const [still, setStill] = useState(false);
-  useEffect(() => {
-    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("still")) {
-      setStill(true);
-    }
-  }, []);
 
-  if (reduce || still) {
+  if (reduce) {
     return <div className={className}>{children}</div>;
   }
 

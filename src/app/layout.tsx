@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { profile } from "@/lib/content";
 import "./globals.css";
 
 const display = Plus_Jakarta_Sans({
@@ -19,12 +20,13 @@ const mono = JetBrains_Mono({
 });
 
 const siteUrl = "https://alijaved.dev";
+const pageTitle = `${profile.name} — ${profile.title}`;
+const shortDesc = "Full-stack engineer building production systems and shipping real AI/LLM features.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Ali Javed — Full-Stack Software Engineer · AI/LLM",
-  description:
-    "Full-stack software engineer with 3+ years building and scaling live software used by tens of thousands of users — and shipping real AI/LLM features. Across Node.js, Java/Spring Boot, React, Next.js, and React Native.",
+  title: pageTitle,
+  description: profile.summary,
   keywords: [
     "Ali Javed",
     "Full-Stack Engineer",
@@ -35,20 +37,18 @@ export const metadata: Metadata = {
     "Node.js",
     "Software Engineer",
   ],
-  authors: [{ name: "Ali Javed" }],
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: "Ali Javed — Full-Stack Software Engineer · AI/LLM",
-    description:
-      "Full-stack engineer building production systems and shipping real AI/LLM features.",
+    title: pageTitle,
+    description: shortDesc,
     url: siteUrl,
-    siteName: "Ali Javed",
+    siteName: profile.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ali Javed — Full-Stack Software Engineer · AI/LLM",
-    description:
-      "Full-stack engineer building production systems and shipping real AI/LLM features.",
+    title: pageTitle,
+    description: shortDesc,
   },
 };
 

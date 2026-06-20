@@ -58,11 +58,3 @@ export function Mail(p: P) {
     </svg>
   );
 }
-
-export function Code(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
-    </svg>
-  );
-}

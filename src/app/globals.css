@@ -70,6 +70,13 @@
   .gloss-surface {
     background-image: linear-gradient(to top, #e8ecf2 0%, #f4f6f9 55%, #ffffff 100%);
   }
+  /* raised glossy secondary button (pairs with .gloss-surface) */
+  .btn-secondary {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 1px 2px rgba(20, 30, 60, 0.06),
+      0 8px 20px rgba(20, 30, 60, 0.12);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

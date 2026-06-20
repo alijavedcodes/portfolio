@@ -4,8 +4,9 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
 import { profile } from "@/lib/content";
-import { ArrowRight, ArrowDown, Github, Linkedin, Mail } from "./icons";
+import { ArrowRight, ArrowDown } from "./icons";
 import NodeGraph from "./NodeGraph";
+import SocialLinks from "./SocialLinks";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -97,25 +98,11 @@ export default function Hero() {
               href={profile.cv}
               target="_blank"
               rel="noreferrer"
-              className="gloss-surface inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
-              style={{
-                boxShadow:
-                  "inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(20,30,60,0.06), 0 8px 20px rgba(20,30,60,0.12)",
-              }}
+              className="gloss-surface btn-secondary inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
             >
               Download CV
             </a>
-            <div className="ml-1 flex items-center gap-1">
-              <IconLink href={profile.github} label="GitHub">
-                <Github className="h-[18px] w-[18px]" />
-              </IconLink>
-              <IconLink href={profile.linkedin} label="LinkedIn">
-                <Linkedin className="h-[18px] w-[18px]" />
-              </IconLink>
-              <IconLink href={`mailto:${profile.email}`} label="Email">
-                <Mail className="h-[18px] w-[18px]" />
-              </IconLink>
-            </div>
+            <SocialLinks className="ml-1" />
           </motion.div>
 
           <motion.p variants={item} className="mt-12 font-mono text-xs text-mist">
@@ -145,27 +132,5 @@ export default function Hero() {
         <ArrowDown className="h-5 w-5 animate-bounce" />
       </motion.a>
     </section>
-  );
-}
-
-function IconLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      className="rounded-full p-2.5 text-mist transition-colors hover:bg-panel hover:text-paper"
-    >
-      {children}
-    </a>
   );
 }

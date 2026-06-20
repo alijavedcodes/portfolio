@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import { profile } from "@/lib/content";
-import { ArrowUpRight, Github, Linkedin, Mail } from "./icons";
+import { ArrowUpRight } from "./icons";
+import SocialLinks from "./SocialLinks";
 
 export default function Contact() {
   const year = 2026;
@@ -28,11 +29,7 @@ export default function Contact() {
                 href={profile.cv}
                 target="_blank"
                 rel="noreferrer"
-                className="gloss-surface inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
-                style={{
-                  boxShadow:
-                    "inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(20,30,60,0.06), 0 8px 20px rgba(20,30,60,0.12)",
-                }}
+                className="gloss-surface btn-secondary inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5"
               >
                 Download CV
               </a>
@@ -56,16 +53,8 @@ export default function Contact() {
                 <InfoRow label="Open to" value="Relocation & remote" />
                 <InfoRow label="Email" value={profile.email} href={`mailto:${profile.email}`} />
               </dl>
-              <div className="mt-6 flex items-center gap-1 border-t border-line pt-5">
-                <SocialLink href={profile.github} label="GitHub">
-                  <Github className="h-[18px] w-[18px]" />
-                </SocialLink>
-                <SocialLink href={profile.linkedin} label="LinkedIn">
-                  <Linkedin className="h-[18px] w-[18px]" />
-                </SocialLink>
-                <SocialLink href={`mailto:${profile.email}`} label="Email">
-                  <Mail className="h-[18px] w-[18px]" />
-                </SocialLink>
+              <div className="mt-6 border-t border-line pt-5">
+                <SocialLinks />
               </div>
             </div>
           </Reveal>
@@ -95,27 +84,5 @@ function InfoRow({ label, value, href }: { label: string; value: string; href?: 
         )}
       </dd>
     </div>
-  );
-}
-
-function SocialLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      className="rounded-full p-2.5 text-mist transition-colors hover:bg-panel hover:text-paper"
-    >
-      {children}
-    </a>
   );
 }
