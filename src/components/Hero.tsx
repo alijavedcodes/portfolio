@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { profile } from "@/lib/content";
 import { ArrowRight, ArrowDown, Github, Linkedin, Mail } from "./icons";
 
-const ChipScene = dynamic(() => import("./ChipScene"), { ssr: false });
+const SplineChip = dynamic(() => import("./SplineChip"), { ssr: false });
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -40,7 +40,7 @@ export default function Hero() {
           maskImage: "radial-gradient(125% 100% at 62% 42%, #000 72%, transparent 100%)",
         }}
       >
-        <ChipScene />
+        <SplineChip />
       </div>
 
       <motion.div

@@ -37,6 +37,9 @@ Deploys as-is on **Vercel** (zero config): import the repo, framework auto-detec
 
 > Tip: `?still=1` renders all sections immediately (no scroll-reveal) — handy for print/screenshots.
 
-## Credits
+## Hero 3D
 
-- Hero 3D chip model: **"Computer Chip" by Ed Lynch** via [Poly Pizza](https://poly.pizza/m/brwT3APy87f) — licensed **CC-BY**.
+The hero 3D scene is built in [Spline](https://spline.design) and loaded via
+`@splinetool/react-spline`. Paste the published `.splinecode` URL into
+`SPLINE_SCENE` in `src/components/SplineChip.tsx`. While that's empty, the hero
+shows only the ambient background.
