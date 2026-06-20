@@ -5,16 +5,15 @@ import { useEffect, useRef } from "react";
 
 // Soft "AI orchestration" node grid: glossy 3D tiles, a faint connecting mesh,
 // fixed navy accent nodes, and a glowing pulse that roams the grid edge-to-edge.
-// Pure CSS + SVG — no video, no 3D engine.
+// Entrance (mode B): all tiles arrive as one horizontal line, then spread into the grid.
 
 const COLS = 5;
 const ROWS = 5;
+const N = COLS * ROWS;
 const ACTIVE = new Set(["1,0", "3,2", "3,4", "0,4", "2,1"]);
 
-// entrance: every tile spawns from ONE shared point (left side, ~25% down) and
-// floats in, crossing behind the hero text, to its grid slot.
 const GRAPH_PX = 440; // reference container size for the offset math
-const ORIGIN = { x: -360, y: -30 }; // left of the graph + slightly up
+const SETTLE = 2.7; // seconds until the grid has settled (mesh + pulse start after)
 
 const cx = (c: number) => ((c + 0.5) / COLS) * 100;
 const cy = (r: number) => ((r + 0.5) / ROWS) * 100;
@@ -35,7 +34,6 @@ export default function NodeGraph() {
   const trailRef = useRef<SVGPolylineElement>(null);
   const headRef = useRef<SVGGElement>(null);
 
-  // faint mesh: connect each tile to its right & bottom neighbour
   const mesh: string[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -44,7 +42,7 @@ export default function NodeGraph() {
     }
   }
 
-  // roaming pulse — a random walk along grid edges, drawn as a fading trail + glowing head
+  // roaming pulse — random walk along grid edges (starts after the grid settles)
   useEffect(() => {
     if (reduce) return;
     const trail = trailRef.current;
@@ -55,7 +53,7 @@ export default function NodeGraph() {
     let cur: Cell = [1, 4];
     let nxt: Cell = pick(cur, prev);
     let t = 0;
-    const DUR = 0.5; // seconds per edge
+    const DUR = 0.5;
     const MAXLEN = 64;
     const pts: { x: number; y: number }[] = [];
     let raf = 0;
@@ -86,16 +84,30 @@ export default function NodeGraph() {
       head.setAttribute("transform", `translate(${x} ${y})`);
       raf = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+
+    const startTimer = setTimeout(() => {
+      raf = requestAnimationFrame(step);
+    }, SETTLE * 1000 + 100);
+
+    return () => {
+      clearTimeout(startTimer);
+      cancelAnimationFrame(raf);
+    };
   }, [reduce]);
 
   return (
     <div className="relative ml-auto aspect-square w-full max-w-[440px]">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-        {mesh.map((d, i) => (
-          <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
-        ))}
+        {/* faint mesh — fades in once tiles have settled */}
+        <motion.g
+          initial={reduce ? undefined : { opacity: 0 }}
+          animate={reduce ? undefined : { opacity: 1 }}
+          transition={{ delay: SETTLE - 0.2, duration: 0.6 }}
+        >
+          {mesh.map((d, i) => (
+            <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
+          ))}
+        </motion.g>
 
         {reduce ? (
           <polyline
@@ -109,7 +121,11 @@ export default function NodeGraph() {
             strokeLinejoin="round"
           />
         ) : (
-          <>
+          <motion.g
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: SETTLE, duration: 0.5 }}
+          >
             <polyline
               ref={trailRef}
               fill="none"
@@ -124,19 +140,38 @@ export default function NodeGraph() {
               <circle r={1.4} fill="#3a5fd9" opacity={0.55} />
               <circle r={0.7} fill="#dfe7ff" />
             </g>
-          </>
+          </motion.g>
         )}
       </svg>
 
-      {/* glossy 3D tiles, floating in from the left and settling */}
+      {/* glossy 3D tiles — arrive as one line, then spread into the grid */}
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
           const active = ACTIVE.has(`${c},${r}`);
-          // final tile centre (px, in reference space) → offset back to the shared origin
-          const tileX = ((c + 0.5) / COLS) * GRAPH_PX;
-          const tileY = ((r + 0.5) / ROWS) * GRAPH_PX;
-          const fromX = ORIGIN.x - tileX;
-          const fromY = ORIGIN.y - tileY;
+          const idx = r * COLS + c;
+
+          // final centre vs. the shared horizontal "line" position (px, reference space)
+          const finalX = ((c + 0.5) / COLS) * GRAPH_PX;
+          const finalY = ((r + 0.5) / ROWS) * GRAPH_PX;
+          const LINE_W = GRAPH_PX * 1.7;
+          const lineX = ((idx + 0.5) / N) * LINE_W - (LINE_W - GRAPH_PX) / 2;
+          const lineY = GRAPH_PX / 2;
+          const offLX = lineX - finalX; // offset to the line slot
+          const offLY = lineY - finalY;
+
+          const tile = reduce
+            ? {}
+            : {
+                initial: { opacity: 0, x: offLX - 220, y: offLY, scale: 0.5 },
+                animate: { opacity: [0, 1, 1], x: [offLX - 220, offLX, 0], y: [offLY, offLY, 0], scale: [0.5, 0.55, 1] },
+                transition: {
+                  duration: SETTLE - 0.2,
+                  delay: 0.2,
+                  times: [0, 0.34, 1],
+                  ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+                },
+              };
+
           return (
             <motion.div
               key={`${c},${r}`}
@@ -147,14 +182,7 @@ export default function NodeGraph() {
                 width: `${(1 / COLS) * 100}%`,
                 height: `${(1 / ROWS) * 100}%`,
               }}
-              initial={{ opacity: 0, x: fromX, y: fromY, scale: 0.35 }}
-              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-              transition={{
-                duration: 1.6,
-                delay: 0.2 + (r + c) * 0.09,
-                ease: [0.16, 1, 0.3, 1],
-                opacity: { duration: 0.5, delay: 0.2 + (r + c) * 0.09 },
-              }}
+              {...tile}
             >
               <div
                 className="absolute inset-[16%] rounded-[28%]"
