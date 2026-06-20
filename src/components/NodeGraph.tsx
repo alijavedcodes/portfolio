@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
 
 const COLS = 5;
 const ROWS = 5;
-const ACTIVE = new Set(["1,0", "3,2", "3,4", "0,4", "2,1"]);
 
 // entrance: every tile spawns from ONE shared point (left side, ~25% down) and
 // floats in, crossing behind the hero text, to its grid slot.
@@ -59,7 +58,7 @@ export default function NodeGraph() {
       setEdges((e) => [...e, edge].slice(-MAX_EDGES));
     };
     tick();
-    const iv = setInterval(tick, 850);
+    const iv = setInterval(tick, 1420);
     return () => clearInterval(iv);
   }, [reduce]);
 
@@ -111,8 +110,8 @@ export default function NodeGraph() {
                 animate={{ pathLength: 1, opacity: 0.9 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  pathLength: { duration: 0.55, ease: "easeOut" },
-                  opacity: { duration: 0.35 },
+                  pathLength: { duration: 0.9, ease: "easeOut" },
+                  opacity: { duration: 0.5 },
                 }}
               />
             ))}
@@ -123,7 +122,6 @@ export default function NodeGraph() {
       {/* glossy 3D tiles: float in from the left, settle, and light up when connected */}
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
-          const active = ACTIVE.has(`${c},${r}`);
           const isLit = lit.has(`${c},${r}`);
           const tileX = ((c + 0.5) / COLS) * GRAPH_PX;
           const tileY = ((r + 0.5) / ROWS) * GRAPH_PX;
@@ -146,32 +144,27 @@ export default function NodeGraph() {
                 opacity: { duration: 0.5, delay: 0.2 + (r + c) * 0.09 },
               }}
             >
-              {/* base tile */}
+              {/* base tile — all white */}
               <div
                 className="absolute inset-[16%] rounded-[28%]"
                 style={{
-                  background: active
-                    ? "linear-gradient(150deg,#33426e 0%,#1a2444 55%,#121a35 100%)"
-                    : "linear-gradient(150deg,#ffffff 0%,#eef1f6 55%,#dde3ec 100%)",
-                  boxShadow: active
-                    ? "inset 0 1.5px 1px rgba(255,255,255,0.30), inset 0 -3px 5px rgba(0,0,0,0.38), 0 5px 12px rgba(20,30,60,0.30), 0 16px 32px rgba(20,30,60,0.22)"
-                    : "inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(20,30,60,0.09), 0 5px 12px rgba(20,30,60,0.14), 0 16px 32px rgba(20,30,60,0.11)",
+                  background: "linear-gradient(150deg,#ffffff 0%,#eef1f6 55%,#dde3ec 100%)",
+                  boxShadow:
+                    "inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(20,30,60,0.09), 0 5px 12px rgba(20,30,60,0.14), 0 16px 32px rgba(20,30,60,0.11)",
                 }}
               >
                 <div
                   className="absolute inset-0 rounded-[28%]"
                   style={{
-                    background: active
-                      ? "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.22), transparent 72%)"
-                      : "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.9), transparent 70%)",
+                    background: "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.9), transparent 70%)",
                   }}
                 />
               </div>
-              {/* "connected" overlay — fades the node to the same navy as the hubs */}
+              {/* "connected" overlay — only the connected node turns navy */}
               <div
                 className="absolute inset-[16%] rounded-[28%] transition-opacity duration-700"
                 style={{
-                  opacity: active || !isLit ? 0 : 1,
+                  opacity: isLit ? 1 : 0,
                   background: "linear-gradient(150deg,#33426e 0%,#1a2444 55%,#121a35 100%)",
                   boxShadow:
                     "inset 0 1.5px 1px rgba(255,255,255,0.30), inset 0 -3px 5px rgba(0,0,0,0.38), 0 5px 12px rgba(20,30,60,0.30), 0 16px 32px rgba(20,30,60,0.22)",
