@@ -23,7 +23,7 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-line/70 bg-ink/70 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -45,7 +45,7 @@ export default function Nav() {
           href={profile.cv}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-line-2 bg-panel/60 px-4 py-1.5 text-xs font-medium text-paper transition-colors hover:border-blue/60 hover:text-blue"
+          className="rounded-full border border-line-2 bg-panel px-4 py-1.5 text-xs font-medium text-paper shadow-soft transition-colors hover:border-blue/60 hover:text-blue"
         >
           Résumé
         </a>

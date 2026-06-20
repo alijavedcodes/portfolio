@@ -19,7 +19,7 @@ export default function Experience() {
             {exp.stack.map((s) => (
               <li
                 key={s}
-                className="rounded-md border border-line bg-ink/50 px-2 py-1 font-mono text-[11px] text-mist"
+                className="rounded-md border border-line bg-panel-2 px-2 py-1 font-mono text-[11px] text-mist"
               >
                 {s}
               </li>

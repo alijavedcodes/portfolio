@@ -2,8 +2,9 @@
 
 import { motion } from "motion/react";
 import type { Variants } from "motion/react";
-import { profile, stats } from "@/lib/content";
+import { profile } from "@/lib/content";
 import { ArrowRight, ArrowDown, Github, Linkedin, Mail } from "./icons";
+import NodeGraph from "./NodeGraph";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -98,23 +99,14 @@ export default function Hero() {
           </motion.p>
         </motion.div>
 
-        {/* right: quick proof points */}
+        {/* right: node-graph visual */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
-          className="hidden md:block md:justify-self-end"
+          transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+          className="hidden w-full md:block"
         >
-          <div className="flex flex-col gap-px overflow-hidden rounded-2xl border border-line bg-panel/30">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-ink/30 px-7 py-6">
-                <div className="font-display text-3xl font-semibold tracking-tight text-paper">
-                  {s.value}
-                </div>
-                <div className="mt-1 text-sm text-mist">{s.label}</div>
-              </div>
-            ))}
-          </div>
+          <NodeGraph />
         </motion.div>
       </div>
 

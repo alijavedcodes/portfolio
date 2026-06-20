@@ -37,7 +37,7 @@ export default function Contact() {
 
           {/* quick-facts card balances the section + gives recruiters the essentials */}
           <Reveal delay={0.1}>
-            <div className="rounded-2xl border border-line bg-panel/40 p-6">
+            <div className="rounded-2xl border border-line bg-panel p-6 shadow-soft">
               <div className="flex items-center gap-2">
                 <span
                   className="h-2 w-2 rounded-full bg-emerald-400"
@@ -69,7 +69,7 @@ export default function Contact() {
 
         <div className="mt-16 border-t border-line pt-8">
           <p className="font-mono text-xs text-mist">
-            © {year} {profile.name} · Built with Next.js & Three.js
+            © {year} {profile.name} · Built with Next.js & Tailwind
           </p>
         </div>
       </section>

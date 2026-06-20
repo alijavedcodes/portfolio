@@ -3,7 +3,7 @@ export default function SectionLabel({ title }: { title: string }) {
     <div className="flex items-center gap-4">
       <span
         className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue"
-        style={{ boxShadow: "0 0 12px rgba(91,140,255,0.7)" }}
+        style={{ boxShadow: "0 0 0 3px rgba(58,95,217,0.14)" }}
       />
       <h2 className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-mist">
         {title}

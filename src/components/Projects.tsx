@@ -23,7 +23,7 @@ export default function Projects() {
 
 function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/40 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:bg-panel/70">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-tile">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
         {p.image ? (
           <Image
@@ -52,7 +52,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           {p.tech.map((t) => (
             <li
               key={t}
-              className="rounded-md border border-line bg-ink/50 px-2 py-1 font-mono text-[11px] text-mist"
+              className="rounded-md border border-line bg-panel-2 px-2 py-1 font-mono text-[11px] text-mist"
             >
               {t}
             </li>
@@ -95,28 +95,28 @@ function PlaceholderArt() {
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
       style={{
         background:
-          "radial-gradient(120% 120% at 20% 0%, rgba(79,139,255,0.20), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(79,139,255,0.14), transparent 55%), #0a1020",
+          "radial-gradient(120% 120% at 20% 0%, rgba(58,95,217,0.10), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(58,95,217,0.06), transparent 55%), #eef1f6",
       }}
     >
       <div
-        className="absolute inset-0 opacity-50"
+        className="absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+            "linear-gradient(rgba(24,32,58,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(24,32,58,0.05) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
       {/* stylized phone / app screen */}
-      <div className="relative h-[80%] w-[150px] rounded-[1.5rem] border border-white/15 bg-ink/70 p-3 shadow-2xl backdrop-blur-sm">
-        <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-white/25" />
-        <div className="h-12 rounded-lg bg-gradient-to-r from-blue/60 to-blue/25" />
+      <div className="relative h-[80%] w-[150px] rounded-[1.5rem] border border-line bg-panel p-3 shadow-tile">
+        <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-line-2" />
+        <div className="h-12 rounded-lg bg-gradient-to-r from-blue to-iris" />
         <div className="mt-3 space-y-2">
-          <div className="h-2 w-3/4 rounded bg-white/20" />
-          <div className="h-2 w-1/2 rounded bg-white/12" />
+          <div className="h-2 w-3/4 rounded bg-line-2" />
+          <div className="h-2 w-1/2 rounded bg-line" />
         </div>
         <div className="mt-3 grid grid-cols-3 gap-1.5">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="aspect-square rounded-md bg-white/10" />
+            <div key={i} className="aspect-square rounded-md bg-panel-2" />
           ))}
         </div>
       </div>

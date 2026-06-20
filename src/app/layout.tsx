@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Geist({
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display-grotesk",
   display: "swap",
