@@ -11,9 +11,10 @@ const links = [
 ];
 
 const GLOSS =
-  "linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.80) 45%, rgba(255,255,255,0.62) 100%)";
+  "linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.82) 45%, rgba(255,255,255,0.66) 100%)";
+// glossy rim: bright top highlight + white inner ring + faint hairline + soft drop
 const PILL_SHADOW =
-  "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.4), 0 2px 6px rgba(20,30,60,0.05), 0 10px 28px rgba(20,30,60,0.10)";
+  "inset 0 1.5px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.65), 0 0 0 1px rgba(20,30,60,0.05), 0 2px 6px rgba(20,30,60,0.05), 0 12px 30px rgba(20,30,60,0.12)";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +27,6 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // scroll-spy: highlight the section currently in view
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -44,59 +44,68 @@ export default function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-line bg-ink/80 backdrop-blur-xl"
-          : "border-b border-transparent pt-4"
-      }`}
-    >
-      <div className="mx-auto max-w-6xl px-6">
-        <nav
-          className={`flex w-full items-center justify-between gap-6 transition-all duration-300 ${
-            scrolled ? "py-4" : "rounded-full border border-line px-6 py-3.5 backdrop-blur-xl"
-          }`}
-          style={scrolled ? undefined : { background: GLOSS, boxShadow: PILL_SHADOW }}
-        >
-          <a
-            href="#top"
-            className="font-display text-[0.95rem] font-semibold tracking-tight text-paper"
-          >
-            Ali Javed<span className="text-blue">.</span>
-          </a>
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* full-width bar skin — fades in on scroll */}
+      <div
+        aria-hidden
+        className="absolute inset-0 border-b border-line bg-ink/80 backdrop-blur-xl transition-opacity duration-300"
+        style={{ opacity: scrolled ? 1 : 0 }}
+      />
 
-          <div className="hidden items-center gap-8 md:flex">
-            {links.map((l) => {
-              const isActive = active === l.id;
-              return (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className={`relative text-sm transition-colors ${
-                    isActive ? "font-semibold text-paper" : "text-mist hover:text-paper"
-                  }`}
-                >
-                  {l.label}
-                  <span
-                    className={`absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-blue transition-opacity duration-300 ${
-                      isActive ? "opacity-100" : "opacity-0"
+      <div
+        className={`relative mx-auto max-w-6xl px-6 transition-all duration-300 ${
+          scrolled ? "pt-0" : "pt-4"
+        }`}
+      >
+        <div className="relative">
+          {/* floating glossy pill skin — fades out on scroll */}
+          <div
+            aria-hidden
+            className="absolute inset-0 rounded-full backdrop-blur-xl transition-opacity duration-300"
+            style={{ opacity: scrolled ? 0 : 1, background: GLOSS, boxShadow: PILL_SHADOW }}
+          />
+
+          <nav className="relative flex w-full items-center justify-between gap-6 px-6 py-3.5">
+            <a
+              href="#top"
+              className="font-display text-[0.95rem] font-semibold tracking-tight text-paper"
+            >
+              Ali Javed<span className="text-blue">.</span>
+            </a>
+
+            <div className="hidden items-center gap-8 md:flex">
+              {links.map((l) => {
+                const isActive = active === l.id;
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className={`relative text-sm transition-colors ${
+                      isActive ? "font-semibold text-paper" : "text-mist hover:text-paper"
                     }`}
-                  />
-                </a>
-              );
-            })}
-          </div>
+                  >
+                    {l.label}
+                    <span
+                      className={`absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-blue transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+            </div>
 
-          <a
-            href={profile.cv}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-paper px-4 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5"
-            style={{ boxShadow: "0 2px 8px rgba(20,30,60,0.25)" }}
-          >
-            Résumé
-          </a>
-        </nav>
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-paper px-4 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5"
+              style={{ boxShadow: "0 2px 8px rgba(20,30,60,0.25)" }}
+            >
+              Résumé
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );
