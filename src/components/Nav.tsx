@@ -10,7 +10,6 @@ const links = [
   { href: "#contact", label: "Contact", id: "contact" },
 ];
 
-const GLOSS = "linear-gradient(150deg, #ffffff 0%, #eef1f6 55%, #dde3ec 100%)";
 // glossy rim: bright top highlight + white inner ring + faint hairline + soft drop
 const PILL_SHADOW =
   "inset 0 1.5px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.65), 0 0 0 1px rgba(20,30,60,0.05), 0 2px 6px rgba(20,30,60,0.05), 0 12px 30px rgba(20,30,60,0.12)";
@@ -62,10 +61,10 @@ export default function Nav() {
           {/* floating glossy pill skin — fades out on scroll */}
           <div
             aria-hidden
-            className={`absolute inset-0 rounded-full transition-opacity duration-300 ${
+            className={`gloss-surface absolute inset-0 rounded-full transition-opacity duration-300 ${
               scrolled ? "" : "backdrop-blur-md"
             }`}
-            style={{ opacity: scrolled ? 0 : 1, background: GLOSS, boxShadow: PILL_SHADOW }}
+            style={{ opacity: scrolled ? 0 : 1, boxShadow: PILL_SHADOW }}
           />
 
           <nav className="relative flex w-full items-center justify-between gap-6 px-6 py-3.5">

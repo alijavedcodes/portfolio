@@ -68,7 +68,7 @@
   /* glossy white finish — vertical, gradient rising from the bottom
      (node tiles keep their own 150deg 3D gradient via inline style) */
   .gloss-surface {
-    background-image: linear-gradient(to top, #dde3ec 0%, #eef1f6 50%, #ffffff 100%);
+    background-image: linear-gradient(to top, #e8ecf2 0%, #f4f6f9 55%, #ffffff 100%);
   }
 }
 
