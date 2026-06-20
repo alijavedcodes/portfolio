@@ -32,7 +32,14 @@ export default function Hero() {
       className="relative mx-auto flex min-h-[94vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-20"
     >
       {/* 3D AI chip — capabilities radiating out */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-0 h-full w-full opacity-40 sm:opacity-55 md:w-[60%] md:opacity-100">
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-30 md:opacity-100"
+        style={{
+          WebkitMaskImage:
+            "radial-gradient(125% 100% at 62% 42%, #000 72%, transparent 100%)",
+          maskImage: "radial-gradient(125% 100% at 62% 42%, #000 72%, transparent 100%)",
+        }}
+      >
         <ChipScene />
       </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, type ThreeElements } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeElements } from "@react-three/fiber";
 import { Line, Html, RoundedBox } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { useMemo, useRef, Suspense } from "react";
@@ -49,13 +49,7 @@ function createCircuitTexture() {
 }
 
 function Chip(props: ThreeElements["group"]) {
-  const ref = useRef<THREE.Group>(null);
-  const reduce = useReducedMotion();
   const circuit = useMemo(() => createCircuitTexture(), []);
-
-  useFrame((_, dt) => {
-    if (ref.current && !reduce) ref.current.rotation.y += dt * 0.25;
-  });
 
   // pins along each edge
   const pins = useMemo(() => {
@@ -73,7 +67,7 @@ function Chip(props: ThreeElements["group"]) {
   }, []);
 
   return (
-    <group ref={ref} {...props}>
+    <group rotation={[0, -0.42, 0]} {...props}>
       {/* chip body */}
       <RoundedBox args={[2.6, 2.6, 0.24]} radius={0.07} smoothness={4}>
         <meshStandardMaterial color="#0c1322" metalness={0.7} roughness={0.35} />
@@ -187,21 +181,26 @@ function Signals() {
 function Rig() {
   const ref = useRef<THREE.Group>(null);
   const target = useRef({ x: 0, y: 0 });
+  const { size } = useThree();
 
   useFrame(() => {
-    if (typeof window !== "undefined") {
-      // read global pointer for subtle parallax
-      target.current.x = (pointer.x - 0.5) * 0.3;
-      target.current.y = (pointer.y - 0.5) * 0.3;
-    }
+    const isMobile = size.width < 768;
+    target.current.x = (pointer.x - 0.5) * 0.3;
+    target.current.y = (pointer.y - 0.5) * 0.3;
     if (ref.current) {
+      // centered + smaller on mobile, shifted right + full size on desktop
+      const baseX = isMobile ? 0 : 2.3;
+      const baseScale = isMobile ? 0.78 : 1;
+      ref.current.position.x += (baseX - ref.current.position.x) * 0.1;
+      const s = ref.current.scale.x + (baseScale - ref.current.scale.x) * 0.1;
+      ref.current.scale.setScalar(s);
       ref.current.rotation.x += (-0.5 + target.current.y - ref.current.rotation.x) * 0.05;
       ref.current.rotation.z += (0.12 + target.current.x - ref.current.rotation.z) * 0.05;
     }
   });
 
   return (
-    <group ref={ref} position={[0.1, 0, 0]} rotation={[-0.5, 0, 0.12]}>
+    <group ref={ref} position={[2.3, 0, 0]} rotation={[-0.5, 0, 0.12]}>
       <Chip />
       <Signals />
     </group>
@@ -223,6 +222,7 @@ export default function ChipScene() {
       camera={{ position: [0, 0.1, 11.4], fov: 40 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
+      onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       style={{ pointerEvents: "none", background: "transparent" }}
     >
       <ambientLight intensity={0.5} />
@@ -232,7 +232,7 @@ export default function ChipScene() {
         <Rig />
       </Suspense>
       <EffectComposer>
-        <Bloom mipmapBlur intensity={1.15} luminanceThreshold={0.2} luminanceSmoothing={0.3} />
+        <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.24} luminanceSmoothing={0.3} />
       </EffectComposer>
     </Canvas>
   );

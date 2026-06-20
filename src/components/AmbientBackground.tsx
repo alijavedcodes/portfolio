@@ -10,7 +10,7 @@ export default function AmbientBackground() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(85% 55% at 45% -5%, rgba(91,140,255,0.20), transparent 70%), radial-gradient(55% 45% at 85% 5%, rgba(165,133,255,0.18), transparent 70%)",
+            "radial-gradient(130% 80% at 50% -12%, rgba(91,140,255,0.15), transparent 62%), radial-gradient(95% 70% at 78% -6%, rgba(165,133,255,0.16), transparent 68%)",
         }}
       />
       <div
