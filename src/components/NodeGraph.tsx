@@ -59,7 +59,7 @@ export default function NodeGraph() {
       setEdges((e) => [...e, edge].slice(-MAX_EDGES));
     };
     tick();
-    const iv = setInterval(tick, 520);
+    const iv = setInterval(tick, 850);
     return () => clearInterval(iv);
   }, [reduce]);
 
@@ -104,15 +104,15 @@ export default function NodeGraph() {
                 y1={cy(e.a[1])}
                 x2={cx(e.b[0])}
                 y2={cy(e.b[1])}
-                stroke="#3a5fd9"
+                stroke="var(--color-navy)"
                 strokeWidth={1.6}
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 0.9 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  pathLength: { duration: 0.35, ease: "easeOut" },
-                  opacity: { duration: 0.25 },
+                  pathLength: { duration: 0.55, ease: "easeOut" },
+                  opacity: { duration: 0.35 },
                 }}
               />
             ))}
@@ -167,20 +167,20 @@ export default function NodeGraph() {
                   }}
                 />
               </div>
-              {/* "connected" glow overlay — fades in when this node is being wired */}
+              {/* "connected" overlay — fades the node to the same navy as the hubs */}
               <div
-                className="absolute inset-[16%] rounded-[28%] transition-opacity duration-500"
+                className="absolute inset-[16%] rounded-[28%] transition-opacity duration-700"
                 style={{
-                  opacity: isLit ? 1 : 0,
-                  background: "linear-gradient(150deg,#5b80ff 0%,#3a5fd9 55%,#274099 100%)",
+                  opacity: active || !isLit ? 0 : 1,
+                  background: "linear-gradient(150deg,#33426e 0%,#1a2444 55%,#121a35 100%)",
                   boxShadow:
-                    "0 0 0 1.5px rgba(91,128,255,0.6), 0 0 16px 2px rgba(58,95,217,0.5), inset 0 1.5px 1px rgba(255,255,255,0.35)",
+                    "inset 0 1.5px 1px rgba(255,255,255,0.30), inset 0 -3px 5px rgba(0,0,0,0.38), 0 5px 12px rgba(20,30,60,0.30), 0 16px 32px rgba(20,30,60,0.22)",
                 }}
               >
                 <div
                   className="absolute inset-0 rounded-[28%]"
                   style={{
-                    background: "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.45), transparent 70%)",
+                    background: "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.22), transparent 72%)",
                   }}
                 />
               </div>
