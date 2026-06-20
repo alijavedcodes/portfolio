@@ -1,24 +1,27 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 // Soft "AI orchestration" node grid: glossy 3D tiles, a faint connecting mesh,
-// fixed navy accent nodes, and a glowing pulse that roams the grid edge-to-edge.
-// Entrance (mode B): all tiles arrive as one horizontal line, then spread into the grid.
+// fixed navy accent nodes, and live connections that draw node-to-node (the
+// connected nodes light up) — a small network that keeps wiring itself.
+// Pure CSS + SVG — no video, no 3D engine.
 
 const COLS = 5;
 const ROWS = 5;
-const N = COLS * ROWS;
 const ACTIVE = new Set(["1,0", "3,2", "3,4", "0,4", "2,1"]);
 
-const GRAPH_PX = 440; // reference container size for the offset math
-const SETTLE = 2.7; // seconds until the grid has settled (mesh + pulse start after)
+// entrance: every tile spawns from ONE shared point (left side, ~25% down) and
+// floats in, crossing behind the hero text, to its grid slot.
+const GRAPH_PX = 440;
+const ORIGIN = { x: -360, y: -30 };
 
 const cx = (c: number) => ((c + 0.5) / COLS) * 100;
 const cy = (r: number) => ((r + 0.5) / ROWS) * 100;
 
 type Cell = [number, number];
+type Edge = { id: number; a: Cell; b: Cell };
 
 function neighbors([c, r]: Cell): Cell[] {
   const out: Cell[] = [];
@@ -28,12 +31,46 @@ function neighbors([c, r]: Cell): Cell[] {
   if (r < ROWS - 1) out.push([c, r + 1]);
   return out;
 }
+const key = (c: Cell) => `${c[0]},${c[1]}`;
+
+const STATIC_ROUTE: Cell[] = [[1, 0], [1, 2], [3, 2], [3, 4], [0, 4]];
+const MAX_EDGES = 6;
 
 export default function NodeGraph() {
   const reduce = useReducedMotion();
-  const trailRef = useRef<SVGPolylineElement>(null);
-  const headRef = useRef<SVGGElement>(null);
+  const [edges, setEdges] = useState<Edge[]>([]);
+  const walk = useRef<{ prev: Cell; cur: Cell; id: number }>({
+    prev: [0, 4],
+    cur: [1, 4],
+    id: 0,
+  });
 
+  // keep adding connections, node to node
+  useEffect(() => {
+    if (reduce) return;
+    const tick = () => {
+      const w = walk.current;
+      const opts = neighbors(w.cur).filter((n) => key(n) !== key(w.prev));
+      const pool = opts.length ? opts : neighbors(w.cur);
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      const edge: Edge = { id: w.id++, a: w.cur, b: next };
+      w.prev = w.cur;
+      w.cur = next;
+      setEdges((e) => [...e, edge].slice(-MAX_EDGES));
+    };
+    tick();
+    const iv = setInterval(tick, 520);
+    return () => clearInterval(iv);
+  }, [reduce]);
+
+  // which nodes are "connected" right now → light them up (the 2 most recent edges)
+  const lit = new Set<string>();
+  edges.slice(-2).forEach((e) => {
+    lit.add(key(e.a));
+    lit.add(key(e.b));
+  });
+
+  // faint mesh
   const mesh: string[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -42,78 +79,16 @@ export default function NodeGraph() {
     }
   }
 
-  // roaming pulse — random walk along grid edges (starts after the grid settles)
-  useEffect(() => {
-    if (reduce) return;
-    const trail = trailRef.current;
-    const head = headRef.current;
-    if (!trail || !head) return;
-
-    let prev: Cell = [0, 4];
-    let cur: Cell = [1, 4];
-    let nxt: Cell = pick(cur, prev);
-    let t = 0;
-    const DUR = 0.5;
-    const MAXLEN = 64;
-    const pts: { x: number; y: number }[] = [];
-    let raf = 0;
-    let last = 0;
-
-    function pick(from: Cell, avoid: Cell): Cell {
-      const opts = neighbors(from).filter(([c, r]) => !(c === avoid[0] && r === avoid[1]));
-      const pool = opts.length ? opts : neighbors(from);
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    const step = (ts: number) => {
-      if (!last) last = ts;
-      const dt = Math.min(0.05, (ts - last) / 1000);
-      last = ts;
-      t += dt / DUR;
-      while (t >= 1) {
-        t -= 1;
-        prev = cur;
-        cur = nxt;
-        nxt = pick(cur, prev);
-      }
-      const x = cx(cur[0]) + (cx(nxt[0]) - cx(cur[0])) * t;
-      const y = cy(cur[1]) + (cy(nxt[1]) - cy(cur[1])) * t;
-      pts.push({ x, y });
-      if (pts.length > MAXLEN) pts.shift();
-      trail.setAttribute("points", pts.map((p) => `${p.x},${p.y}`).join(" "));
-      head.setAttribute("transform", `translate(${x} ${y})`);
-      raf = requestAnimationFrame(step);
-    };
-
-    const startTimer = setTimeout(() => {
-      raf = requestAnimationFrame(step);
-    }, SETTLE * 1000 + 100);
-
-    return () => {
-      clearTimeout(startTimer);
-      cancelAnimationFrame(raf);
-    };
-  }, [reduce]);
-
   return (
     <div className="relative ml-auto aspect-square w-full max-w-[440px]">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-        {/* faint mesh — fades in once tiles have settled */}
-        <motion.g
-          initial={reduce ? undefined : { opacity: 0 }}
-          animate={reduce ? undefined : { opacity: 1 }}
-          transition={{ delay: SETTLE - 0.2, duration: 0.6 }}
-        >
-          {mesh.map((d, i) => (
-            <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
-          ))}
-        </motion.g>
+        {mesh.map((d, i) => (
+          <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
+        ))}
 
         {reduce ? (
           <polyline
-            points={[[1, 0], [1, 2], [3, 2], [3, 4], [0, 4]]
-              .map(([c, r]) => `${cx(c)},${cy(r)}`)
-              .join(" ")}
+            points={STATIC_ROUTE.map((c) => `${cx(c[0])},${cy(c[1])}`).join(" ")}
             stroke="var(--color-navy)"
             strokeWidth={1.4}
             fill="none"
@@ -121,57 +96,37 @@ export default function NodeGraph() {
             strokeLinejoin="round"
           />
         ) : (
-          <motion.g
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: SETTLE, duration: 0.5 }}
-          >
-            <polyline
-              ref={trailRef}
-              fill="none"
-              stroke="var(--color-navy)"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity={0.85}
-            />
-            <g ref={headRef}>
-              <circle r={2.6} fill="#3a5fd9" opacity={0.18} />
-              <circle r={1.4} fill="#3a5fd9" opacity={0.55} />
-              <circle r={0.7} fill="#dfe7ff" />
-            </g>
-          </motion.g>
+          <AnimatePresence>
+            {edges.map((e) => (
+              <motion.line
+                key={e.id}
+                x1={cx(e.a[0])}
+                y1={cy(e.a[1])}
+                x2={cx(e.b[0])}
+                y2={cy(e.b[1])}
+                stroke="#3a5fd9"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.9 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  pathLength: { duration: 0.35, ease: "easeOut" },
+                  opacity: { duration: 0.25 },
+                }}
+              />
+            ))}
+          </AnimatePresence>
         )}
       </svg>
 
-      {/* glossy 3D tiles — arrive as one line, then spread into the grid */}
+      {/* glossy 3D tiles: float in from the left, settle, and light up when connected */}
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
           const active = ACTIVE.has(`${c},${r}`);
-          const idx = r * COLS + c;
-
-          // final centre vs. the shared horizontal "line" position (px, reference space)
-          const finalX = ((c + 0.5) / COLS) * GRAPH_PX;
-          const finalY = ((r + 0.5) / ROWS) * GRAPH_PX;
-          const LINE_W = GRAPH_PX * 1.7;
-          const lineX = ((idx + 0.5) / N) * LINE_W - (LINE_W - GRAPH_PX) / 2;
-          const lineY = GRAPH_PX / 2;
-          const offLX = lineX - finalX; // offset to the line slot
-          const offLY = lineY - finalY;
-
-          const tile = reduce
-            ? {}
-            : {
-                initial: { opacity: 0, x: offLX - 220, y: offLY, scale: 0.5 },
-                animate: { opacity: [0, 1, 1], x: [offLX - 220, offLX, 0], y: [offLY, offLY, 0], scale: [0.5, 0.55, 1] },
-                transition: {
-                  duration: SETTLE - 0.2,
-                  delay: 0.2,
-                  times: [0, 0.34, 1],
-                  ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-                },
-              };
-
+          const isLit = lit.has(`${c},${r}`);
+          const tileX = ((c + 0.5) / COLS) * GRAPH_PX;
+          const tileY = ((r + 0.5) / ROWS) * GRAPH_PX;
           return (
             <motion.div
               key={`${c},${r}`}
@@ -182,8 +137,16 @@ export default function NodeGraph() {
                 width: `${(1 / COLS) * 100}%`,
                 height: `${(1 / ROWS) * 100}%`,
               }}
-              {...tile}
+              initial={{ opacity: 0, x: ORIGIN.x - tileX, y: ORIGIN.y - tileY, scale: 0.35 }}
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              transition={{
+                duration: 1.6,
+                delay: 0.2 + (r + c) * 0.09,
+                ease: [0.16, 1, 0.3, 1],
+                opacity: { duration: 0.5, delay: 0.2 + (r + c) * 0.09 },
+              }}
             >
+              {/* base tile */}
               <div
                 className="absolute inset-[16%] rounded-[28%]"
                 style={{
@@ -201,6 +164,23 @@ export default function NodeGraph() {
                     background: active
                       ? "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.22), transparent 72%)"
                       : "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.9), transparent 70%)",
+                  }}
+                />
+              </div>
+              {/* "connected" glow overlay — fades in when this node is being wired */}
+              <div
+                className="absolute inset-[16%] rounded-[28%] transition-opacity duration-500"
+                style={{
+                  opacity: isLit ? 1 : 0,
+                  background: "linear-gradient(150deg,#5b80ff 0%,#3a5fd9 55%,#274099 100%)",
+                  boxShadow:
+                    "0 0 0 1.5px rgba(91,128,255,0.6), 0 0 16px 2px rgba(58,95,217,0.5), inset 0 1.5px 1px rgba(255,255,255,0.35)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 rounded-[28%]"
+                  style={{
+                    background: "radial-gradient(58% 46% at 32% 24%, rgba(255,255,255,0.45), transparent 70%)",
                   }}
                 />
               </div>
