@@ -1,28 +1,35 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
-// A soft "AI orchestration" node grid: rounded tiles with subtle shadows, a faint
-// connecting mesh, and a bold navy route through the active (navy) nodes.
-// Pure CSS + SVG — no video, no 3D.
+// Soft "AI orchestration" node grid: glossy 3D tiles, a faint connecting mesh,
+// fixed navy accent nodes, and a glowing pulse that roams the grid edge-to-edge.
+// Pure CSS + SVG — no video, no 3D engine.
 
 const COLS = 5;
 const ROWS = 5;
-
-// active (navy) nodes + the orthogonal route between them (each step shares a row or col)
-const ROUTE: [number, number][] = [
-  [1, 0],
-  [1, 2],
-  [3, 2],
-  [3, 4],
-  [0, 4],
-];
 const ACTIVE = new Set(["1,0", "3,2", "3,4", "0,4", "2,1"]);
 
 const cx = (c: number) => ((c + 0.5) / COLS) * 100;
 const cy = (r: number) => ((r + 0.5) / ROWS) * 100;
 
+type Cell = [number, number];
+
+function neighbors([c, r]: Cell): Cell[] {
+  const out: Cell[] = [];
+  if (c > 0) out.push([c - 1, r]);
+  if (c < COLS - 1) out.push([c + 1, r]);
+  if (r > 0) out.push([c, r - 1]);
+  if (r < ROWS - 1) out.push([c, r + 1]);
+  return out;
+}
+
 export default function NodeGraph() {
+  const reduce = useReducedMotion();
+  const trailRef = useRef<SVGPolylineElement>(null);
+  const headRef = useRef<SVGGElement>(null);
+
   // faint mesh: connect each tile to its right & bottom neighbour
   const mesh: string[] = [];
   for (let r = 0; r < ROWS; r++) {
@@ -31,35 +38,92 @@ export default function NodeGraph() {
       if (r < ROWS - 1) mesh.push(`M ${cx(c)} ${cy(r)} L ${cx(c)} ${cy(r + 1)}`);
     }
   }
-  const routeD = ROUTE.map((p, i) => `${i === 0 ? "M" : "L"} ${cx(p[0])} ${cy(p[1])}`).join(" ");
+
+  // roaming pulse — a random walk along grid edges, drawn as a fading trail + glowing head
+  useEffect(() => {
+    if (reduce) return;
+    const trail = trailRef.current;
+    const head = headRef.current;
+    if (!trail || !head) return;
+
+    let prev: Cell = [0, 4];
+    let cur: Cell = [1, 4];
+    let nxt: Cell = pick(cur, prev);
+    let t = 0;
+    const DUR = 0.5; // seconds per edge
+    const MAXLEN = 64;
+    const pts: { x: number; y: number }[] = [];
+    let raf = 0;
+    let last = 0;
+
+    function pick(from: Cell, avoid: Cell): Cell {
+      const opts = neighbors(from).filter(([c, r]) => !(c === avoid[0] && r === avoid[1]));
+      const pool = opts.length ? opts : neighbors(from);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    const step = (ts: number) => {
+      if (!last) last = ts;
+      const dt = Math.min(0.05, (ts - last) / 1000);
+      last = ts;
+      t += dt / DUR;
+      while (t >= 1) {
+        t -= 1;
+        prev = cur;
+        cur = nxt;
+        nxt = pick(cur, prev);
+      }
+      const x = cx(cur[0]) + (cx(nxt[0]) - cx(cur[0])) * t;
+      const y = cy(cur[1]) + (cy(nxt[1]) - cy(cur[1])) * t;
+      pts.push({ x, y });
+      if (pts.length > MAXLEN) pts.shift();
+      trail.setAttribute("points", pts.map((p) => `${p.x},${p.y}`).join(" "));
+      head.setAttribute("transform", `translate(${x} ${y})`);
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [reduce]);
 
   return (
     <div className="relative ml-auto aspect-square w-full max-w-[440px]">
-      {/* connector layer */}
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-      >
-        {/* faint mesh */}
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
         {mesh.map((d, i) => (
           <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
         ))}
-        {/* bold animated route */}
-        <motion.path
-          d={routeD}
-          stroke="var(--color-navy)"
-          strokeWidth={1.4}
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.6, ease: "easeInOut", delay: 0.6 }}
-        />
+
+        {reduce ? (
+          <polyline
+            points={[[1, 0], [1, 2], [3, 2], [3, 4], [0, 4]]
+              .map(([c, r]) => `${cx(c)},${cy(r)}`)
+              .join(" ")}
+            stroke="var(--color-navy)"
+            strokeWidth={1.4}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <>
+            <polyline
+              ref={trailRef}
+              fill="none"
+              stroke="var(--color-navy)"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity={0.85}
+            />
+            <g ref={headRef}>
+              <circle r={2.6} fill="#3a5fd9" opacity={0.18} />
+              <circle r={1.4} fill="#3a5fd9" opacity={0.55} />
+              <circle r={0.7} fill="#dfe7ff" />
+            </g>
+          </>
+        )}
       </svg>
 
-      {/* tiles */}
+      {/* glossy 3D tiles, floating in from the left and settling */}
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
           const active = ACTIVE.has(`${c},${r}`);
@@ -73,9 +137,13 @@ export default function NodeGraph() {
                 width: `${(1 / COLS) * 100}%`,
                 height: `${(1 / ROWS) * 100}%`,
               }}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: (r + c) * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, x: -230, y: 50, scale: 0.65 }}
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              transition={{
+                duration: 1,
+                delay: 0.15 + (r + c) * 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <div
                 className="absolute inset-[16%] rounded-[28%]"
@@ -88,7 +156,6 @@ export default function NodeGraph() {
                     : "inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(20,30,60,0.09), 0 5px 12px rgba(20,30,60,0.14), 0 16px 32px rgba(20,30,60,0.11)",
                 }}
               >
-                {/* glossy specular highlight */}
                 <div
                   className="absolute inset-0 rounded-[28%]"
                   style={{

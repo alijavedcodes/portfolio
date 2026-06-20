@@ -29,7 +29,12 @@ export default function Hero() {
     >
       <div className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         {/* left: intro */}
-        <motion.div variants={container} initial="hidden" animate="show">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="relative z-10"
+        >
           <motion.p
             variants={item}
             className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel/50 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-mist uppercase"
@@ -104,7 +109,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-          className="hidden w-full md:block"
+          className="relative z-0 hidden w-full md:block"
         >
           <NodeGraph />
         </motion.div>
