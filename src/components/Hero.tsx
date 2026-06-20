@@ -75,7 +75,7 @@ export default function Hero() {
               variants={line}
               className="block font-display text-[clamp(1.1rem,2.6vw,1.6rem)] font-medium text-blue"
             >
-              Full-Stack Software Engineer · AI/LLM
+              {profile.title}
             </motion.p>
           </div>
 

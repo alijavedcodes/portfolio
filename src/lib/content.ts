@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Ali Javed",
-  title: "Full-Stack Software Engineer · AI/LLM",
+  title: "Full-Stack Software Engineer",
   location: "Islamabad, Pakistan",
   availability: "Open to relocation & remote",
   email: "alijavedaz2@gmail.com",

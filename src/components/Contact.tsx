@@ -22,7 +22,7 @@ export default function Contact() {
                 href={`mailto:${profile.email}`}
                 className="group inline-flex items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
               >
-                {profile.email}
+                Send email
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a
