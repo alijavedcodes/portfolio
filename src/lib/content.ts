@@ -17,6 +17,13 @@ export const profile = {
     "Full-stack engineer with 3+ years building production systems end-to-end — backend, web, and mobile — with a focus on performance and shipping real AI/LLM features. Built and scaled live software used by tens of thousands of users across Node.js/TypeScript, Java/Spring Boot, React, Next.js, and React Native.",
 };
 
+// headline proof points for the hero (all true, from the CV)
+export const stats = [
+  { value: "3+ yrs", label: "Building production software" },
+  { value: "10k+", label: "Users on live products" },
+  { value: "20×", label: "API performance gain" },
+];
+
 export type Project = {
   name: string;
   kind: string;
