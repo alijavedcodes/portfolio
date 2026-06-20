@@ -11,6 +11,11 @@ const COLS = 5;
 const ROWS = 5;
 const ACTIVE = new Set(["1,0", "3,2", "3,4", "0,4", "2,1"]);
 
+// entrance: every tile spawns from ONE shared point (left side, ~25% down) and
+// floats in, crossing behind the hero text, to its grid slot.
+const GRAPH_PX = 440; // reference container size for the offset math
+const ORIGIN = { x: -360, y: -30 }; // left of the graph + slightly up
+
 const cx = (c: number) => ((c + 0.5) / COLS) * 100;
 const cy = (r: number) => ((r + 0.5) / ROWS) * 100;
 
@@ -127,6 +132,11 @@ export default function NodeGraph() {
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
           const active = ACTIVE.has(`${c},${r}`);
+          // final tile centre (px, in reference space) → offset back to the shared origin
+          const tileX = ((c + 0.5) / COLS) * GRAPH_PX;
+          const tileY = ((r + 0.5) / ROWS) * GRAPH_PX;
+          const fromX = ORIGIN.x - tileX;
+          const fromY = ORIGIN.y - tileY;
           return (
             <motion.div
               key={`${c},${r}`}
@@ -137,12 +147,13 @@ export default function NodeGraph() {
                 width: `${(1 / COLS) * 100}%`,
                 height: `${(1 / ROWS) * 100}%`,
               }}
-              initial={{ opacity: 0, x: -230, y: 50, scale: 0.65 }}
+              initial={{ opacity: 0, x: fromX, y: fromY, scale: 0.35 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               transition={{
-                duration: 1,
-                delay: 0.15 + (r + c) * 0.07,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 1.6,
+                delay: 0.2 + (r + c) * 0.09,
+                ease: [0.16, 1, 0.3, 1],
+                opacity: { duration: 0.5, delay: 0.2 + (r + c) * 0.09 },
               }}
             >
               <div
