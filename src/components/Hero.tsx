@@ -37,7 +37,7 @@ export default function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative mx-auto flex min-h-[92vh] max-w-6xl items-center px-6 pt-28 pb-20"
+      className="relative mx-auto flex min-h-[92vh] max-w-6xl snap-start items-center px-6 pt-28 pb-20"
     >
       <motion.div
         style={reduce ? undefined : { opacity, y, scale }}
