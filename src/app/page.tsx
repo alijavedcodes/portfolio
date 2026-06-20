@@ -1,4 +1,4 @@
-import ShaderBackground from "@/components/ShaderBackground";
+import AmbientBackground from "@/components/AmbientBackground";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -10,7 +10,7 @@ import Contact from "@/components/Contact";
 export default function Home() {
   return (
     <>
-      <ShaderBackground />
+      <AmbientBackground />
       <Nav />
       <main>
         <Hero />

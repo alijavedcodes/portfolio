@@ -2,8 +2,11 @@
 
 import { motion } from "motion/react";
 import type { Variants } from "motion/react";
+import dynamic from "next/dynamic";
 import { profile } from "@/lib/content";
 import { ArrowRight, ArrowDown, Github, Linkedin, Mail } from "./icons";
+
+const ChipScene = dynamic(() => import("./ChipScene"), { ssr: false });
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -28,7 +31,17 @@ export default function Hero() {
       id="top"
       className="relative mx-auto flex min-h-[94vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-20"
     >
-      <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
+      {/* 3D AI chip — capabilities radiating out */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-0 h-full w-full opacity-40 sm:opacity-55 md:w-[60%] md:opacity-100">
+        <ChipScene />
+      </div>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 max-w-xl"
+      >
         <motion.p
           variants={item}
           className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel/50 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-mist uppercase backdrop-blur-sm"

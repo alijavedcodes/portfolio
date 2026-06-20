@@ -17,6 +17,16 @@ export const profile = {
     "Full-stack engineer with 3+ years building production systems end-to-end — backend, web, and mobile — with a focus on performance and shipping real AI/LLM features. Built and scaled live software used by tens of thousands of users across Node.js/TypeScript, Java/Spring Boot, React, Next.js, and React Native.",
 };
 
+// labels that radiate from the AI chip in the hero (breadth across the stack)
+export const capabilities = [
+  "Web",
+  "Mobile",
+  "Backend",
+  "AI / LLM",
+  "Cloud",
+  "Real-time",
+];
+
 export type Project = {
   name: string;
   kind: string;
