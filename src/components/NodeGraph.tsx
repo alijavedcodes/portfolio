@@ -14,7 +14,9 @@ const ROWS = 5;
 const GRAPH_PX = 440;
 const ORIGIN = { x: -360, y: -30 };
 
-const CONNECT_START = 2800; // let the nodes settle first
+const GRID_BASE = 1.9; // s — grid starts forming after the nodes are placed
+const GRID_SPREAD = 1.2; // s — window over which the grid spreads outward
+const CONNECT_START = 3500; // ms — activation starts after the grid has formed
 const SEG = 0.8; // seconds the line takes to travel one node→node segment
 const HOLD = 900; // ms the finished path lingers
 const GAP = 900; // ms of empty before the next path
@@ -106,27 +108,41 @@ export default function NodeGraph() {
 
   const litSet = reduce ? new Set(STATIC_ROUTE.map(key)) : lit;
 
-  const mesh: string[] = [];
+  // grid segments, each delayed by distance from centre → spreads outward
+  const mesh: { d: string; delay: number }[] = [];
+  const addSeg = (x1: number, y1: number, x2: number, y2: number) => {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const dist = Math.hypot(mx - 50, my - 50) / 70.7; // 0 (centre) → 1 (corner)
+    mesh.push({ d: `M ${x1} ${y1} L ${x2} ${y2}`, delay: GRID_BASE + dist * GRID_SPREAD });
+  };
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      if (c < COLS - 1) mesh.push(`M ${cx(c)} ${cy(r)} L ${cx(c + 1)} ${cy(r)}`);
-      if (r < ROWS - 1) mesh.push(`M ${cx(c)} ${cy(r)} L ${cx(c)} ${cy(r + 1)}`);
+      if (c < COLS - 1) addSeg(cx(c), cy(r), cx(c + 1), cy(r));
+      if (r < ROWS - 1) addSeg(cx(c), cy(r), cx(c), cy(r + 1));
     }
   }
 
   return (
     <div ref={boxRef} className="relative ml-auto aspect-square w-full max-w-[440px]">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
-        {/* faint mesh — fades in */}
-        <motion.g
-          initial={{ opacity: reduce ? 1 : 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-        >
-          {mesh.map((d, i) => (
-            <path key={i} d={d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
-          ))}
-        </motion.g>
+        {/* faint mesh — spreads outward from the centre after nodes are placed */}
+        {mesh.map((m, i) =>
+          reduce ? (
+            <path key={i} d={m.d} stroke="var(--color-line-2)" strokeWidth={0.5} fill="none" />
+          ) : (
+            <motion.path
+              key={i}
+              d={m.d}
+              stroke="var(--color-line-2)"
+              strokeWidth={0.5}
+              fill="none"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ delay: m.delay, duration: 0.5, ease: "easeOut" }}
+            />
+          )
+        )}
 
         {reduce ? (
           <polyline
