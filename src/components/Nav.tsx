@@ -4,58 +4,100 @@ import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "#work", label: "Work", id: "work" },
+  { href: "#experience", label: "Experience", id: "experience" },
+  { href: "#skills", label: "Skills", id: "skills" },
+  { href: "#contact", label: "Contact", id: "contact" },
 ];
+
+const GLOSS =
+  "linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.80) 45%, rgba(255,255,255,0.62) 100%)";
+const PILL_SHADOW =
+  "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,0.4), 0 2px 6px rgba(20,30,60,0.05), 0 10px 28px rgba(20,30,60,0.10)";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // scroll-spy: highlight the section currently in view
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    links.forEach((l) => {
+      const el = document.getElementById(l.id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
-      {/* floating glossy capsule */}
-      <nav
-        className="mx-auto flex w-full max-w-3xl items-center justify-between gap-6 rounded-full border border-line px-4 py-2 backdrop-blur-xl transition-shadow duration-300 sm:px-5 sm:py-2.5"
-        style={{
-          background: "linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.70))",
-          boxShadow: scrolled
-            ? "inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 8px rgba(20,30,60,0.08), 0 14px 36px rgba(20,30,60,0.16)"
-            : "inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 6px rgba(20,30,60,0.05), 0 8px 24px rgba(20,30,60,0.09)",
-        }}
-      >
-        <a href="#top" className="pl-1 font-display text-sm font-semibold tracking-tight text-paper">
-          Ali Javed<span className="text-blue">.</span>
-        </a>
-        <div className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-mist transition-colors hover:text-paper"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-        <a
-          href={profile.cv}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-full bg-paper px-4 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5"
-          style={{ boxShadow: "0 2px 8px rgba(20,30,60,0.25)" }}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-line bg-ink/80 backdrop-blur-xl"
+          : "border-b border-transparent pt-4"
+      }`}
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <nav
+          className={`flex w-full items-center justify-between gap-6 transition-all duration-300 ${
+            scrolled ? "py-4" : "rounded-full border border-line px-6 py-3.5 backdrop-blur-xl"
+          }`}
+          style={scrolled ? undefined : { background: GLOSS, boxShadow: PILL_SHADOW }}
         >
-          Résumé
-        </a>
-      </nav>
+          <a
+            href="#top"
+            className="font-display text-[0.95rem] font-semibold tracking-tight text-paper"
+          >
+            Ali Javed<span className="text-blue">.</span>
+          </a>
+
+          <div className="hidden items-center gap-8 md:flex">
+            {links.map((l) => {
+              const isActive = active === l.id;
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className={`relative text-sm transition-colors ${
+                    isActive ? "font-semibold text-paper" : "text-mist hover:text-paper"
+                  }`}
+                >
+                  {l.label}
+                  <span
+                    className={`absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-blue transition-opacity duration-300 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </div>
+
+          <a
+            href={profile.cv}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-paper px-4 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            style={{ boxShadow: "0 2px 8px rgba(20,30,60,0.25)" }}
+          >
+            Résumé
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }
