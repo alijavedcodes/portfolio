@@ -4,12 +4,12 @@ import { about } from "@/lib/content";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="About" />
       </Reveal>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_320px] md:gap-16">
+      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_320px] md:items-center md:gap-16">
         <Reveal>
           <p className="max-w-2xl font-sans text-xl leading-relaxed font-normal text-paper-dim md:text-2xl md:leading-relaxed">
             {about.bio}

@@ -6,7 +6,7 @@ import { projects, type Project } from "@/lib/content";
 
 export default function Projects() {
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
+    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="Selected work" />
       </Reveal>
@@ -24,17 +24,17 @@ export default function Projects() {
 function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/40 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:bg-panel/70">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
         {p.image ? (
           <Image
             src={p.image}
             alt={`${p.name} preview`}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover opacity-90 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
+            className="object-cover object-[center_30%] opacity-90 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
           />
         ) : (
-          <PlaceholderArt name={p.name} />
+          <PlaceholderArt />
         )}
       </div>
 
@@ -89,29 +89,37 @@ function ProjectCard({ project: p }: { project: Project }) {
   );
 }
 
-function PlaceholderArt({ name }: { name: string }) {
-  const initials = name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+function PlaceholderArt() {
   return (
     <div
-      className="flex h-full w-full items-center justify-center"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden"
       style={{
         background:
-          "radial-gradient(120% 120% at 20% 0%, rgba(91,140,255,0.22), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(154,124,255,0.20), transparent 55%), #0c1119",
+          "radial-gradient(120% 120% at 20% 0%, rgba(91,140,255,0.20), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(165,133,255,0.18), transparent 55%), #0b1019",
       }}
     >
-      <span
-        className="font-display text-7xl font-bold tracking-tight text-transparent"
+      <div
+        className="absolute inset-0 opacity-50"
         style={{
-          WebkitTextStroke: "1px rgba(233,238,247,0.35)",
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
         }}
-      >
-        {initials}
-      </span>
+      />
+      {/* stylized phone / app screen */}
+      <div className="relative h-[80%] w-[150px] rounded-[1.5rem] border border-white/15 bg-ink/70 p-3 shadow-2xl backdrop-blur-sm">
+        <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-white/25" />
+        <div className="h-12 rounded-lg bg-gradient-to-r from-blue/50 to-iris/50" />
+        <div className="mt-3 space-y-2">
+          <div className="h-2 w-3/4 rounded bg-white/20" />
+          <div className="h-2 w-1/2 rounded bg-white/12" />
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-1.5">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="aspect-square rounded-md bg-white/10" />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
