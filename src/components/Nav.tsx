@@ -48,7 +48,9 @@ export default function Nav() {
       {/* full-width bar skin — fades in on scroll */}
       <div
         aria-hidden
-        className="absolute inset-0 border-b border-line bg-ink/80 backdrop-blur-xl transition-opacity duration-300"
+        className={`absolute inset-0 border-b border-line bg-ink/85 transition-opacity duration-300 ${
+          scrolled ? "backdrop-blur-md" : ""
+        }`}
         style={{ opacity: scrolled ? 1 : 0 }}
       />
 
@@ -61,7 +63,9 @@ export default function Nav() {
           {/* floating glossy pill skin — fades out on scroll */}
           <div
             aria-hidden
-            className="absolute inset-0 rounded-full backdrop-blur-xl transition-opacity duration-300"
+            className={`absolute inset-0 rounded-full transition-opacity duration-300 ${
+              scrolled ? "" : "backdrop-blur-md"
+            }`}
             style={{ opacity: scrolled ? 0 : 1, background: GLOSS, boxShadow: PILL_SHADOW }}
           />
 

@@ -39,8 +39,6 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: 0;
   }
   body {
     background-color: var(--color-ink);
@@ -67,9 +65,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-snap-type: none !important;
-  }
   *,
   *::before,
   *::after {

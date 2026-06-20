@@ -6,10 +6,7 @@ import { projects, type Project } from "@/lib/content";
 
 export default function Projects() {
   return (
-    <section
-      id="work"
-      className="mx-auto flex min-h-screen max-w-6xl snap-start scroll-mt-24 flex-col justify-center px-6 py-24"
-    >
+    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="Selected work" />
       </Reveal>

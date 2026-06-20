@@ -4,7 +4,7 @@ import { skills } from "@/lib/content";
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl snap-start scroll-mt-24 px-6 py-20 md:py-28">
+    <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="Skills" />
       </Reveal>

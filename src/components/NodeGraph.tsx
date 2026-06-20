@@ -59,10 +59,23 @@ export default function NodeGraph() {
   const reduce = useReducedMotion();
   const [path, setPath] = useState<{ id: number; cells: Cell[]; dur: number } | null>(null);
   const [lit, setLit] = useState<Set<string>>(new Set());
+  const [visible, setVisible] = useState(true);
   const idRef = useRef(0);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // pause the loop when scrolled off-screen (don't steal frames during scroll)
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      rootMargin: "120px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !visible) return;
     let cancelled = false;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const after = (fn: () => void, ms: number) => {
@@ -89,7 +102,7 @@ export default function NodeGraph() {
       cancelled = true;
       timers.forEach(clearTimeout);
     };
-  }, [reduce]);
+  }, [reduce, visible]);
 
   const litSet = reduce ? new Set(STATIC_ROUTE.map(key)) : lit;
 
@@ -102,7 +115,7 @@ export default function NodeGraph() {
   }
 
   return (
-    <div className="relative ml-auto aspect-square w-full max-w-[440px]">
+    <div ref={boxRef} className="relative ml-auto aspect-square w-full max-w-[440px]">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
         {/* faint mesh — fades in */}
         <motion.g

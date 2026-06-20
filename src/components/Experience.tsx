@@ -4,7 +4,7 @@ import { experience as exp } from "@/lib/content";
 
 export default function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-6xl snap-start scroll-mt-24 px-6 py-20 md:py-28">
+    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="Experience" />
       </Reveal>

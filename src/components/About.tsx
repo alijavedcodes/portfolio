@@ -4,7 +4,7 @@ import { about } from "@/lib/content";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl snap-start scroll-mt-24 px-6 py-20 md:py-28">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <Reveal>
         <SectionLabel title="About" />
       </Reveal>
