@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
 import { profile } from "@/lib/content";
 import { ArrowRight, ArrowDown, Github, Linkedin, Mail } from "./icons";
@@ -22,12 +23,26 @@ const item: Variants = {
 };
 
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
+
   return (
     <section
       id="top"
+      ref={ref}
       className="relative mx-auto flex min-h-[92vh] max-w-6xl items-center px-6 pt-28 pb-20"
     >
-      <div className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <motion.div
+        style={reduce ? undefined : { opacity, y, scale }}
+        className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]"
+      >
         {/* left: intro */}
         <motion.div
           variants={container}
@@ -117,7 +132,7 @@ export default function Hero() {
         >
           <NodeGraph />
         </motion.div>
-      </div>
+      </motion.div>
 
       <motion.a
         href="#work"
