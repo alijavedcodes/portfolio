@@ -23,7 +23,7 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-const GRADIENT = "linear-gradient(90deg,#5b8cff,#a585ff,#4fe3e6,#a585ff,#5b8cff)";
+const GRADIENT = "linear-gradient(90deg,#4f8bff,#9bc0ff,#eaf2ff,#9bc0ff,#4f8bff)";
 
 export default function Hero() {
   return (

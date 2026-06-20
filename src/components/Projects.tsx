@@ -95,7 +95,7 @@ function PlaceholderArt() {
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
       style={{
         background:
-          "radial-gradient(120% 120% at 20% 0%, rgba(91,140,255,0.20), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(165,133,255,0.18), transparent 55%), #0b1019",
+          "radial-gradient(120% 120% at 20% 0%, rgba(79,139,255,0.20), transparent 55%), radial-gradient(120% 120% at 90% 100%, rgba(79,139,255,0.14), transparent 55%), #0a1020",
       }}
     >
       <div
@@ -109,7 +109,7 @@ function PlaceholderArt() {
       {/* stylized phone / app screen */}
       <div className="relative h-[80%] w-[150px] rounded-[1.5rem] border border-white/15 bg-ink/70 p-3 shadow-2xl backdrop-blur-sm">
         <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-white/25" />
-        <div className="h-12 rounded-lg bg-gradient-to-r from-blue/50 to-iris/50" />
+        <div className="h-12 rounded-lg bg-gradient-to-r from-blue/60 to-blue/25" />
         <div className="mt-3 space-y-2">
           <div className="h-2 w-3/4 rounded bg-white/20" />
           <div className="h-2 w-1/2 rounded bg-white/12" />

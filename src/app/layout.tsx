@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Geist({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-display-grotesk",
   display: "swap",
 });
 const sans = Inter({

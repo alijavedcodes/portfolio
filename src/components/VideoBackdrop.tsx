@@ -68,7 +68,7 @@ export default function VideoBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(8,10,16,0.92) 0%, rgba(8,10,16,0.55) 42%, rgba(8,10,16,0.15) 70%, rgba(8,10,16,0.4) 100%), linear-gradient(180deg, rgba(8,10,16,0) 60%, #080a10 100%)",
+            "linear-gradient(90deg, rgba(5,8,15,0.92) 0%, rgba(5,8,15,0.55) 42%, rgba(5,8,15,0.15) 70%, rgba(5,8,15,0.4) 100%), linear-gradient(180deg, rgba(5,8,15,0) 60%, #05080f 100%)",
         }}
       />
     </div>

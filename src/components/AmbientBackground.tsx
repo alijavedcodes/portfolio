@@ -10,7 +10,7 @@ export default function AmbientBackground() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(130% 80% at 50% -12%, rgba(91,140,255,0.15), transparent 62%), radial-gradient(95% 70% at 78% -6%, rgba(165,133,255,0.16), transparent 68%)",
+            "radial-gradient(130% 80% at 50% -12%, rgba(79,139,255,0.16), transparent 62%), radial-gradient(95% 70% at 78% -6%, rgba(79,139,255,0.20), transparent 68%)",
         }}
       />
       <div
@@ -25,7 +25,7 @@ export default function AmbientBackground() {
       />
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg, rgba(8,10,16,0) 62%, #080a10 100%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(5,8,15,0) 62%, #05080f 100%)" }}
       />
     </div>
   );
