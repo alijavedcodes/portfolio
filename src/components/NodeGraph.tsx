@@ -3,21 +3,21 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-// Soft "AI orchestration" node grid: glossy 3D tiles that float in, a faint
-// mesh that fades in, then one connection at a time — a single line draws a
-// random path through a random set of nodes, holds, disappears, repeats.
+// Soft "AI orchestration" node grid: glossy 3D tiles that float in, a faint mesh
+// that fades in, then connectivity — a single line slowly travels a random path
+// and activates each node as it reaches it, holds, disappears, and repeats.
 // Pure CSS + SVG — no video, no 3D engine.
 
 const COLS = 5;
 const ROWS = 5;
 
-// entrance: every tile spawns from ONE shared point (left side, ~25% down) and
-// floats in, crossing behind the hero text, to its grid slot.
 const GRAPH_PX = 440;
 const ORIGIN = { x: -360, y: -30 };
 
-// nodes settle ~2.5s in; start the connectivity after that
-const CONNECT_START = 2800;
+const CONNECT_START = 2800; // let the nodes settle first
+const SEG = 0.8; // seconds the line takes to travel one node→node segment
+const HOLD = 900; // ms the finished path lingers
+const GAP = 900; // ms of empty before the next path
 
 const cx = (c: number) => ((c + 0.5) / COLS) * 100;
 const cy = (r: number) => ((r + 0.5) / ROWS) * 100;
@@ -33,12 +33,10 @@ function neighbors([c, r]: Cell): Cell[] {
   if (r < ROWS - 1) out.push([c, r + 1]);
   return out;
 }
-
 function randomCell(): Cell {
   return [Math.floor(Math.random() * COLS), Math.floor(Math.random() * ROWS)];
 }
-
-// a self-avoiding random walk → a path connecting `len` nodes
+// self-avoiding random walk → a path connecting `len` nodes
 function generatePath(len: number): Cell[] {
   const start = randomCell();
   const path: Cell[] = [start];
@@ -52,7 +50,6 @@ function generatePath(len: number): Cell[] {
   }
   return path;
 }
-
 const pathD = (cells: Cell[]) =>
   cells.map((c, i) => `${i ? "L" : "M"} ${cx(c[0])} ${cy(c[1])}`).join(" ");
 
@@ -60,35 +57,42 @@ const STATIC_ROUTE: Cell[] = [[1, 0], [1, 2], [3, 2], [3, 4], [0, 4]];
 
 export default function NodeGraph() {
   const reduce = useReducedMotion();
-  const [path, setPath] = useState<{ id: number; cells: Cell[] } | null>(null);
+  const [path, setPath] = useState<{ id: number; cells: Cell[]; dur: number } | null>(null);
+  const [lit, setLit] = useState<Set<string>>(new Set());
   const idRef = useRef(0);
 
-  // cycle: draw a random path → hold → disappear → gap → repeat (after entrance)
   useEffect(() => {
     if (reduce) return;
     let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const after = (fn: () => void, ms: number) => {
+      timers.push(setTimeout(() => !cancelled && fn(), ms));
+    };
     const cycle = () => {
       if (cancelled) return;
-      const cells = generatePath(3 + Math.floor(Math.random() * 5)); // 3–7 nodes
-      setPath({ id: idRef.current++, cells });
-      timer = setTimeout(() => {
-        if (cancelled) return;
-        setPath(null); // fade the line + un-light nodes
-        timer = setTimeout(cycle, 900); // gap before the next path
-      }, 2600); // draw (~1.2s) + hold
+      const cells = generatePath(3 + Math.floor(Math.random() * 6)); // 3–8 nodes
+      const K = cells.length;
+      const dur = (K - 1) * SEG; // seconds for the whole path
+      setPath({ id: idRef.current++, cells, dur });
+      setLit(new Set([key(cells[0])])); // first node lights as the line starts
+      for (let i = 1; i < K; i++) {
+        after(() => setLit((prev) => new Set(prev).add(key(cells[i]))), i * SEG * 1000);
+      }
+      after(() => {
+        setPath(null); // line fades, nodes fade back to white
+        setLit(new Set());
+      }, dur * 1000 + HOLD);
+      after(cycle, dur * 1000 + HOLD + GAP);
     };
-    timer = setTimeout(cycle, CONNECT_START);
+    after(cycle, CONNECT_START);
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      timers.forEach(clearTimeout);
     };
   }, [reduce]);
 
-  const litSet = new Set<string>();
-  (reduce ? STATIC_ROUTE : path?.cells ?? []).forEach((c) => litSet.add(key(c)));
+  const litSet = reduce ? new Set(STATIC_ROUTE.map(key)) : lit;
 
-  // faint mesh
   const mesh: string[] = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -135,7 +139,7 @@ export default function NodeGraph() {
                 animate={{ pathLength: 1, opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  pathLength: { duration: 1.2, ease: "easeInOut" },
+                  pathLength: { duration: path.dur, ease: "linear" },
                   opacity: { duration: 0.6 },
                 }}
               />
@@ -144,7 +148,7 @@ export default function NodeGraph() {
         )}
       </svg>
 
-      {/* glossy 3D tiles: float in, settle, then light up when a path connects them */}
+      {/* glossy 3D tiles: float in, settle, then light up as the line reaches them */}
       {Array.from({ length: ROWS }).map((_, r) =>
         Array.from({ length: COLS }).map((__, c) => {
           const isLit = litSet.has(`${c},${r}`);
@@ -185,9 +189,9 @@ export default function NodeGraph() {
                   }}
                 />
               </div>
-              {/* "connected" overlay — only the connected node turns navy */}
+              {/* "connected" overlay — turns navy the moment the line reaches it */}
               <div
-                className="absolute inset-[16%] rounded-[28%] transition-opacity duration-500"
+                className="absolute inset-[16%] rounded-[28%] transition-opacity duration-300"
                 style={{
                   opacity: isLit ? 1 : 0,
                   background: "linear-gradient(150deg,#33426e 0%,#1a2444 55%,#121a35 100%)",
