@@ -36,3 +36,7 @@ Deploys as-is on **Vercel** (zero config): import the repo, framework auto-detec
 - `public/` — CV PDF and project images
 
 > Tip: `?still=1` renders all sections immediately (no scroll-reveal) — handy for print/screenshots.
+
+## Credits
+
+- Hero 3D chip model: **"Computer Chip" by Ed Lynch** via [Poly Pizza](https://poly.pizza/m/brwT3APy87f) — licensed **CC-BY**.
