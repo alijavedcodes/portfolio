@@ -41,30 +41,31 @@ export default function Hero() {
         </motion.p>
 
         <h1
-          className="font-display text-[clamp(2.6rem,7.4vw,5rem)] leading-[1.04] font-semibold tracking-tight text-paper"
+          className="font-display text-[clamp(3rem,9vw,6rem)] leading-[1.02] font-semibold tracking-tight text-paper"
           style={{ textShadow: "0 2px 50px rgba(0,0,0,0.5)" }}
         >
           <span className="block overflow-hidden">
-            <motion.span variants={line} className="block pb-[0.12em]">
-              Production-grade software,
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden">
-            <motion.span
-              variants={line}
-              className="animate-shimmer block bg-clip-text pb-[0.12em] text-transparent"
-              style={{ backgroundImage: GRADIENT, backgroundSize: "200% auto" }}
-            >
-              with real AI built in.
+            <motion.span variants={line} className="block pb-[0.1em]">
+              Ali Javed
             </motion.span>
           </span>
         </h1>
 
+        <div className="mt-3 overflow-hidden">
+          <motion.p
+            variants={line}
+            className="animate-shimmer block bg-clip-text pb-[0.1em] font-display text-[clamp(1.15rem,3vw,1.9rem)] font-medium text-transparent"
+            style={{ backgroundImage: GRADIENT, backgroundSize: "200% auto" }}
+          >
+            Full-Stack Software Engineer · AI/LLM
+          </motion.p>
+        </div>
+
         <motion.p
           variants={item}
-          className="mt-7 max-w-2xl text-[1.05rem] leading-relaxed text-paper-dim"
+          className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-paper-dim"
         >
-          {profile.summary}
+          {profile.lede}
         </motion.p>
 
         <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">

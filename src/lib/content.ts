@@ -9,7 +9,10 @@ export const profile = {
   github: "https://github.com/alijavedcodes",
   linkedin: "https://www.linkedin.com/in/alijaved-aj",
   cv: "/Ali_Javed_CV.pdf",
-  // honest summary, straight from the CV
+  // hero one-liner: one clear sentence (detail lives below the fold)
+  lede:
+    "I build production web & mobile apps and ship real AI/LLM features — used by tens of thousands of users.",
+  // full summary, straight from the CV (used for metadata / longer contexts)
   summary:
     "Full-stack engineer with 3+ years building production systems end-to-end — backend, web, and mobile — with a focus on performance and shipping real AI/LLM features. Built and scaled live software used by tens of thousands of users across Node.js/TypeScript, Java/Spring Boot, React, Next.js, and React Native.",
 };
