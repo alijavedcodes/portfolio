@@ -7,29 +7,23 @@
   --color-panel-2: #131a28;
   --color-line: #1d2636;
   --color-line-2: #29354a;
-  --color-mist: #8b96ac;
-  --color-paper: #e9eef7;
-  --color-paper-dim: #c0c8d6;
+  --color-mist: #99a4ba;
+  --color-paper: #f1f4fa;
+  --color-paper-dim: #cfd7e6;
   --color-blue: #5b8cff;
-  --color-iris: #9a7cff;
-  --color-cyan: #56d4e0;
+  --color-iris: #a585ff;
+  --color-cyan: #4fe3e6;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --animate-aurora: aurora 24s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 7s linear infinite;
 }
 
-@keyframes aurora {
-  0% {
-    transform: translate3d(-6%, -4%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, 4%, 0) scale(1.15);
-  }
-  100% {
-    transform: translate3d(-3%, 6%, 0) scale(1.06);
+@keyframes shimmer {
+  to {
+    background-position: -200% center;
   }
 }
 

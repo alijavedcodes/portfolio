@@ -9,45 +9,61 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.08 } },
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+};
+const line: Variants = {
+  hidden: { y: "115%" },
+  show: { y: "0%", transition: { duration: 0.85, ease: EASE } },
 };
 const item: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
+
+const GRADIENT = "linear-gradient(90deg,#5b8cff,#a585ff,#4fe3e6,#a585ff,#5b8cff)";
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-20"
+      className="relative mx-auto flex min-h-[94vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-20"
     >
       <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
         <motion.p
           variants={item}
-          className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-mist"
+          className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-panel/50 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-mist uppercase backdrop-blur-sm"
         >
           <span
             className="h-1.5 w-1.5 rounded-full bg-emerald-400"
-            style={{ boxShadow: "0 0 10px rgba(52,211,153,0.8)" }}
+            style={{ boxShadow: "0 0 10px rgba(52,211,153,0.9)" }}
           />
           {profile.availability}
         </motion.p>
 
-        <motion.h1
-          variants={item}
-          className="font-display text-[clamp(2.4rem,7vw,4.7rem)] font-semibold leading-[1.03] tracking-tight text-paper"
+        <h1
+          className="font-display text-[clamp(2.6rem,7.4vw,5rem)] leading-[1.04] font-semibold tracking-tight text-paper"
+          style={{ textShadow: "0 2px 50px rgba(0,0,0,0.5)" }}
         >
-          I build production systems
-          <br />
-          and ship{" "}
-          <span className="bg-gradient-to-r from-blue via-iris to-cyan bg-clip-text text-transparent">
-            real AI/LLM
-          </span>{" "}
-          features.
-        </motion.h1>
+          <span className="block overflow-hidden">
+            <motion.span variants={line} className="block pb-[0.12em]">
+              Production-grade software,
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden">
+            <motion.span
+              variants={line}
+              className="animate-shimmer block bg-clip-text pb-[0.12em] text-transparent"
+              style={{ backgroundImage: GRADIENT, backgroundSize: "200% auto" }}
+            >
+              with real AI built in.
+            </motion.span>
+          </span>
+        </h1>
 
-        <motion.p variants={item} className="mt-7 max-w-xl text-lg leading-relaxed text-paper-dim">
+        <motion.p
+          variants={item}
+          className="mt-7 max-w-2xl text-[1.05rem] leading-relaxed text-paper-dim"
+        >
           {profile.summary}
         </motion.p>
 
@@ -63,7 +79,7 @@ export default function Hero() {
             href={profile.cv}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-3 text-sm font-medium text-paper transition-colors hover:border-blue/60 hover:text-blue"
+            className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-panel/40 px-5 py-3 text-sm font-medium text-paper backdrop-blur-sm transition-colors hover:border-blue/60 hover:text-blue"
           >
             Download CV
           </a>
@@ -90,7 +106,7 @@ export default function Hero() {
         aria-label="Scroll to work"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.8 }}
+        transition={{ delay: 1.3, duration: 0.8 }}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-mist md:block"
       >
         <ArrowDown className="h-5 w-5 animate-bounce" />

@@ -11,7 +11,7 @@ export default function About() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-[1fr_320px] md:gap-16">
         <Reveal>
-          <p className="max-w-2xl font-display text-2xl leading-snug font-medium text-paper-dim md:text-3xl">
+          <p className="max-w-2xl font-sans text-xl leading-relaxed font-normal text-paper-dim md:text-2xl md:leading-relaxed">
             {about.bio}
           </p>
         </Reveal>

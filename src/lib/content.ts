@@ -11,7 +11,7 @@ export const profile = {
   cv: "/Ali_Javed_CV.pdf",
   // honest summary, straight from the CV
   summary:
-    "Full-stack software engineer with 3+ years building and scaling live software used by tens of thousands of users — across Node.js, Java/Spring Boot, React, Next.js, and React Native.",
+    "Full-stack engineer with 3+ years building production systems end-to-end — backend, web, and mobile — with a focus on performance and shipping real AI/LLM features. Built and scaled live software used by tens of thousands of users across Node.js/TypeScript, Java/Spring Boot, React, Next.js, and React Native.",
 };
 
 export type Project = {
