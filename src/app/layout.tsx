@@ -19,7 +19,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://alijaved.dev";
+const siteUrl = "https://ali-javed.vercel.app";
 const pageTitle = `${profile.name} — ${profile.title}`;
 const shortDesc = "Full-stack engineer building production systems and shipping real AI/LLM features.";
 

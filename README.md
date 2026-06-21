@@ -1,6 +1,8 @@
 # Ali Javed — Portfolio
 
-Personal portfolio site for **Ali Javed**, Full-Stack Software Engineer · AI/LLM.
+**▶️ Live:** https://ali-javed.vercel.app
+
+Personal portfolio site for **Ali Javed**, Full-Stack Software Engineer.
 
 Single-page site: hero, selected work (with a live demo), experience, skills, about, and contact.
 
