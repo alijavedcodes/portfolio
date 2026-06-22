@@ -34,9 +34,9 @@ export const projects: Project[] = [
     kind: "Live demo",
     description:
       "A computer-vision web app that classifies face shape from a single photo using OpenCV and dlib 81-point landmarks, then recommends flattering hairstyles. Returns a calibrated confidence blend and flags tilted/turned photos.",
-    tech: ["Python", "OpenCV", "dlib", "Gradio", "Hugging Face"],
+    tech: ["Python", "OpenCV", "dlib", "Gradio", "Docker", "Render"],
     image: "/work/face-shape.jpg",
-    demo: "https://huggingface.co/spaces/alijavedcodes/face-shape-detector",
+    demo: "https://face-shape-detector-7o8r.onrender.com",
     code: "https://github.com/alijavedcodes/face-shape-detector",
   },
   {
