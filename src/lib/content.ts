@@ -26,6 +26,18 @@ export type Project = {
   demo?: string;
   code?: string;
   note?: string;
+  caseStudy?: string; // internal route to a full case-study page
+};
+
+// StyleZone live-demo config — used by the case-study page's embedded app.
+export const stylezoneDemo = {
+  appUrl: "https://stylezone-pk.vercel.app", // deployed StyleZone web URL (no trailing slash)
+  password: "Test@1234", // shared demo password
+  accounts: [
+    { role: "Client", email: "alijavedmember@gmail.com" },
+    { role: "Provider", email: "alijavedprovider@gmail.com" },
+  ],
+  // repo is private — no public Code link
 };
 
 export const projects: Project[] = [
@@ -43,9 +55,10 @@ export const projects: Project[] = [
     name: "StyleZone",
     kind: "Personal product",
     description:
-      "A cross-platform salon-booking app: appointment booking, Stripe payments, and OpenCV/dlib face-shape recognition that recommends hairstyles. Built end-to-end — mobile, API, and database.",
-    tech: ["React Native (Expo)", "Express", "MongoDB", "Stripe", "OpenCV"],
-    note: "iOS & Android",
+      "A cross-platform salon-booking platform — one codebase running native iOS, Android, and web. Appointment booking, availability & service management, Stripe payments, and typo-tolerant search. Built end-to-end: design system, API, and database.",
+    tech: ["React Native (Expo)", "React Native Web", "Express", "MongoDB Atlas", "Stripe"],
+    caseStudy: "/projects/stylezone",
+    note: "iOS · Android · Web",
   },
 ];
 

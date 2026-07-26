@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
-import { ArrowUpRight, Github } from "./icons";
+import { ArrowRight, ArrowUpRight, Github } from "./icons";
 import { projects, type Project } from "@/lib/content";
 
 export default function Projects() {
@@ -40,7 +41,16 @@ function ProjectCard({ project: p }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold text-paper">{p.name}</h3>
+          {p.caseStudy ? (
+            <Link
+              href={p.caseStudy}
+              className="font-display text-xl font-semibold text-paper transition-colors hover:text-blue"
+            >
+              {p.name}
+            </Link>
+          ) : (
+            <h3 className="font-display text-xl font-semibold text-paper">{p.name}</h3>
+          )}
           <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-mist">
             {p.kind}
           </span>
@@ -60,6 +70,14 @@ function ProjectCard({ project: p }: { project: Project }) {
         </ul>
 
         <div className="mt-6 flex items-center gap-5 pt-2">
+          {p.caseStudy && (
+            <Link
+              href={p.caseStudy}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue transition-opacity hover:opacity-80"
+            >
+              View case study <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
           {p.demo && (
             <a
               href={p.demo}
