@@ -24,7 +24,20 @@ export default function Projects() {
 
 function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="group gloss-surface relative flex h-full flex-col overflow-hidden rounded-2xl border border-line shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-tile">
+    <article
+      className={`group gloss-surface relative flex h-full flex-col overflow-hidden rounded-2xl border border-line shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-blue/40 hover:shadow-tile ${
+        p.caseStudy ? "cursor-pointer" : ""
+      }`}
+    >
+      {/* Stretched link: makes the whole card clickable while the action
+          links below (z-20) stay individually clickable. */}
+      {p.caseStudy && (
+        <Link
+          href={p.caseStudy}
+          aria-label={`Open ${p.name} case study`}
+          className="absolute inset-0 z-10 rounded-2xl"
+        />
+      )}
       <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
         {p.image ? (
           <Image
@@ -41,16 +54,13 @@ function ProjectCard({ project: p }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">
-          {p.caseStudy ? (
-            <Link
-              href={p.caseStudy}
-              className="font-display text-xl font-semibold text-paper transition-colors hover:text-blue"
-            >
-              {p.name}
-            </Link>
-          ) : (
-            <h3 className="font-display text-xl font-semibold text-paper">{p.name}</h3>
-          )}
+          <h3
+            className={`font-display text-xl font-semibold text-paper ${
+              p.caseStudy ? "transition-colors group-hover:text-blue" : ""
+            }`}
+          >
+            {p.name}
+          </h3>
           <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-mist">
             {p.kind}
           </span>
@@ -69,7 +79,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           ))}
         </ul>
 
-        <div className="mt-6 flex items-center gap-5 pt-2">
+        <div className="relative z-20 mt-6 flex items-center gap-5 pt-2">
           {p.caseStudy && (
             <Link
               href={p.caseStudy}
