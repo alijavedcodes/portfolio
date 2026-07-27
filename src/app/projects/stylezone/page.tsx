@@ -199,7 +199,13 @@ export default function StyleZoneCaseStudy() {
 
       {/* footer links */}
       <section className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="flex flex-wrap items-center gap-6 border-t border-line pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+          <Link
+            href="/#work"
+            className="inline-flex items-center gap-1.5 text-sm text-mist transition-colors hover:text-paper"
+          >
+            <BackArrow className="h-4 w-4" /> Back to portfolio
+          </Link>
           <a
             href={stylezoneDemo.appUrl}
             target="_blank"
@@ -208,12 +214,6 @@ export default function StyleZoneCaseStudy() {
           >
             Live app <ArrowUpRight className="h-4 w-4" />
           </a>
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-1.5 text-sm text-mist transition-colors hover:text-paper"
-          >
-            <BackArrow className="h-4 w-4" /> Back to portfolio
-          </Link>
         </div>
       </section>
     </main>
