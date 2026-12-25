@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
-import StyleZoneDemo from "@/components/StyleZoneDemo";
+import FinesaDemo from "@/components/FinesaDemo";
 import { ArrowUpRight } from "@/components/icons";
-import { profile, stylezoneDemo } from "@/lib/content";
+import { profile, finesaDemo } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "StyleZone — Case study · Ali Javed",
+  title: "Finesa — Case study · Ali Javed",
   description:
-    "A cross-platform salon-booking platform — one codebase running native iOS, Android, and web. Built end-to-end: design system, API, and database. Try the live demo.",
+    "A cross-platform salon-booking platform for Pakistan — one codebase running native iOS, Android, and web, with a cash-first billing engine. Built end-to-end. Try the live demo.",
 };
 
 const TECH = [
@@ -20,44 +20,47 @@ const TECH = [
   "Node / Express",
   "MongoDB Atlas",
   "Atlas Search",
-  "Stripe",
+  "AWS (Lightsail · SES · S3)",
   "Cloudinary",
+  "GitHub Actions",
 ];
 
 const CLIENT_FEATURES = [
-  "Browse & search salons",
+  "Browse & search salons (typo-tolerant)",
   "Filter by service, price & location",
   "View services and provider portfolios",
   "Book appointments",
-  "Pay with Stripe",
-  "Manage bookings",
+  "Pay in cash at the salon — no card required",
+  "Manage bookings, with email confirmations",
 ];
 
 const PROVIDER_FEATURES = [
   "Manage a service catalog (active / inactive)",
   "Set weekly availability",
   "Build a portfolio",
-  "Connect Stripe for payouts",
-  "Track appointments",
+  "Confirm and track appointments",
+  "Payments hub: revenue stats, per-booking billing status, monthly bills",
+  "Download bills & earnings reports as PDFs",
 ];
 
 const BUILD = [
-  "Monorepo (pnpm + Turborepo): an Expo client, an Express API, and shared packages — a UI design system, types, services, and validation.",
-  "One codebase → iOS, Android, and web via react-native-web, with .native / .web platform shims for native-only dependencies (Stripe, maps).",
+  "Monorepo (pnpm + Turborepo): an Expo client, a React admin panel, an Express API, and shared packages — a UI design system, types, services, and validation.",
+  "One codebase → iOS, Android, and web via react-native-web, with .native / .web platform shims for native-only dependencies (maps, camera).",
   "A custom Tamagui design system: tokens → atoms → molecules → organisms, documented in Storybook.",
   "Size-based responsiveness — the same components flow from phone to desktop through media breakpoints, not device forks.",
-  "Backend on Express + Mongoose with MongoDB Atlas, full-text discovery via Atlas Search, JWT auth, Stripe (payments + Connect), and a Cloudinary image pipeline.",
-  "Deployed across free tiers: web on Vercel (static SPA), API on Render, database on Atlas, with uptime monitoring for keep-alive.",
+  "Backend on Express + Mongoose with MongoDB Atlas, full-text discovery via Atlas Search, JWT auth, and a Cloudinary image pipeline.",
+  "A cash-market billing engine: commission snapshotted at booking time, an auditable ledger that keeps billed / collected / written-off amounts distinct, and sequential monthly statements with PDF export.",
+  "Runs on AWS Mumbai (Lightsail + SES + S3 backups) behind Caddy auto-HTTPS; GitHub Actions ships separate dev and prod tiers on merge, with a PR-only branch flow.",
 ];
 
 const HIGHLIGHTS = [
   "Shipped a single UI source to three platforms without forking components.",
   "Built a token-driven, size-responsive design system instead of hardcoding layouts.",
   "Made discovery typo-tolerant with Atlas Search rather than naive regex matching.",
-  "Modeled real domain rules — single-slot availability, and inactive services hidden from search and booking.",
+  "Designed for a cash-first market: customers pay the salon directly, the platform never touches customer money, and commission is tracked in an auditable ledger.",
 ];
 
-export default function StyleZoneCaseStudy() {
+export default function FinesaCaseStudy() {
   return (
     <main className="min-h-screen">
       {/* top bar */}
@@ -77,19 +80,20 @@ export default function StyleZoneCaseStudy() {
       <section className="mx-auto max-w-6xl px-6 pt-6 pb-10 md:pt-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-mist">
-            Personal project · Full-stack · Cross-platform
+            Startup product · Full-stack · Cross-platform
           </p>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-paper md:text-6xl">
-            StyleZone
+            Finesa
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper-dim">
-            A unisex beauty &amp; grooming booking platform — one codebase running
-            native iOS, Android, and web. Designed and built end-to-end.
+            A unisex beauty &amp; grooming booking platform for Pakistan — one
+            codebase running native iOS, Android, and web. Designed and built
+            end-to-end; live as Finesa by Primelle Technologies.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
-              href={stylezoneDemo.appUrl}
+              href={finesaDemo.appUrl}
               target="_blank"
               rel="noreferrer"
               className="btn-secondary inline-flex items-center gap-2 rounded-lg bg-paper px-5 py-2.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
@@ -121,10 +125,10 @@ export default function StyleZoneCaseStudy() {
             desktop.
           </p>
           <div className="mt-8">
-            <StyleZoneDemo
-              appUrl={stylezoneDemo.appUrl}
-              password={stylezoneDemo.password}
-              accounts={stylezoneDemo.accounts}
+            <FinesaDemo
+              appUrl={finesaDemo.appUrl}
+              password={finesaDemo.password}
+              accounts={finesaDemo.accounts}
             />
           </div>
         </Reveal>
@@ -135,10 +139,13 @@ export default function StyleZoneCaseStudy() {
         <Reveal>
           <SectionLabel title="Overview" />
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-paper-dim">
-            StyleZone is a two-sided booking product: clients discover salons and
-            book appointments; providers manage their services, availability, and
-            payments. I built it solo to take a real product from data model and
-            design system all the way to a deployed, cross-platform app.
+            Finesa is a two-sided booking product for Pakistan&apos;s salon
+            market: members discover salons and book appointments; salons manage
+            their services, availability, and earnings. Customers pay in cash at
+            the salon — the platform never handles customer money — while salons
+            pay a commission tracked by a built-in billing ledger. I built it
+            end-to-end, from data model and design system to AWS infrastructure
+            and CI/CD.
           </p>
         </Reveal>
       </section>
@@ -207,7 +214,7 @@ export default function StyleZoneCaseStudy() {
             <BackArrow className="h-4 w-4" /> Back to portfolio
           </Link>
           <a
-            href={stylezoneDemo.appUrl}
+            href={finesaDemo.appUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-blue transition-opacity hover:opacity-80"

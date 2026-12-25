@@ -29,8 +29,8 @@ export type Project = {
   caseStudy?: string; // internal route to a full case-study page
 };
 
-// StyleZone live-demo config — used by the case-study page's embedded app.
-export const stylezoneDemo = {
+// Finesa live-demo config — used by the case-study page's embedded app.
+export const finesaDemo = {
   appUrl: "https://dev.finesa.app", // Finesa dev-tier web app (demo data; no trailing slash)
   password: "Test@1234", // shared demo password
   accounts: [
@@ -52,12 +52,12 @@ export const projects: Project[] = [
     code: "https://github.com/alijavedcodes/face-shape-detector",
   },
   {
-    name: "StyleZone",
-    kind: "Personal product",
+    name: "Finesa",
+    kind: "Startup product",
     description:
-      "A cross-platform salon-booking platform — one codebase running native iOS, Android, and web. Appointment booking, availability & service management, Stripe payments, and typo-tolerant search. Built end-to-end: design system, API, and database.",
-    tech: ["React Native (Expo)", "React Native Web", "Express", "MongoDB Atlas", "Stripe"],
-    caseStudy: "/projects/stylezone",
+      "A cross-platform salon-booking platform for Pakistan — one codebase running native iOS, Android, and web. Appointment booking, availability & service management, typo-tolerant search, and a cash-first billing engine: customers pay salons directly while the platform tracks commission in an auditable ledger. Built end-to-end: design system, API, database, and AWS infra.",
+    tech: ["React Native (Expo)", "React Native Web", "Express", "MongoDB Atlas", "AWS"],
+    caseStudy: "/projects/finesa",
     note: "iOS · Android · Web",
   },
 ];

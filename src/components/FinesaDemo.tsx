@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Live, embeddable StyleZone demo with a device switcher.
+ * Live, embeddable Finesa demo with a device switcher.
  *
  * How the responsive preview works: the iframe is rendered at each device's
  * *logical* width/height (so the app inside sees that viewport and fires its
@@ -26,7 +26,7 @@ type DeviceKey = keyof typeof DEVICES;
 const CHROME_H = 40; // window title bar height
 const PAD = 28; // breathing room inside the stage
 
-export default function StyleZoneDemo({
+export default function FinesaDemo({
   appUrl,
   password,
   accounts,
@@ -159,7 +159,7 @@ export default function StyleZoneDemo({
               <iframe
                 key={reloadKey}
                 src={appUrl}
-                title="StyleZone live app"
+                title="Finesa live app"
                 width={d.w}
                 height={d.h}
                 allow="camera; microphone; geolocation; clipboard-write; encrypted-media"
