@@ -31,7 +31,7 @@ export type Project = {
 
 // StyleZone live-demo config — used by the case-study page's embedded app.
 export const stylezoneDemo = {
-  appUrl: "https://stylezone-pk.vercel.app", // deployed StyleZone web URL (no trailing slash)
+  appUrl: "https://dev.finesa.app", // Finesa dev-tier web app (demo data; no trailing slash)
   password: "Test@1234", // shared demo password
   accounts: [
     { role: "Client", email: "alijavedmember@gmail.com" },
